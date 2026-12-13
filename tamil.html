@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3b3fa8">
+<title>Tamil vowel sign flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&family=Noto+Sans+Telugu:wght@400;500&family=Noto+Sans+Kannada:wght@400;500&family=Noto+Sans+Malayalam:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f6fb; --card:#ffffff; --ink:#1d1d2b; --ink2:#5b5b72; --line:#dcdcea;
+  --accent:#3b3fa8; --accent-bg:#e8e9fa;
+  --short:#0f6e56; --short-bg:#dff3ec;
+  --long:#8a4b08; --long-bg:#fcebd3;
+  --other:#5b5b72; --other-bg:#ececf4;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#14141f; --card:#1f1f2e; --ink:#f0f0fa; --ink2:#a8a8c0; --line:#34344a;
+    --accent:#9ea2ff; --accent-bg:#2b2c55;
+    --short:#7ee0c0; --short-bg:#12372d;
+    --long:#f6c37a; --long-bg:#43290a;
+    --other:#a8a8c0; --other-bg:#2a2a3d;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans Tamil","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam",system-ui,-apple-system,"Segoe UI",sans-serif;
+  display:flex; justify-content:center;
+  padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
+}
+main{width:100%; max-width:460px}
+h1{font-size:20px; font-weight:500; margin:4px 0 14px}
+.bar{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px}
+.count{font-size:14px; color:var(--ink2)}
+.tag{font-size:14px; font-weight:500; padding:5px 14px; border-radius:8px}
+.tag.short{background:var(--short-bg); color:var(--short)}
+.tag.long{background:var(--long-bg); color:var(--long)}
+.tag.other{background:var(--other-bg); color:var(--other)}
+.modes{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px}
+.mode{font:inherit; font-size:14px; height:44px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); cursor:pointer}
+.mode[aria-pressed="true"]{background:var(--accent); color:var(--card); border-color:var(--accent); font-weight:500}
+.mode.mix{grid-column:1/-1}
+.mixopts{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px}
+.mp{display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 14px; border:1px solid var(--line); border-radius:20px; font-size:15px; cursor:pointer; background:var(--card)}
+.mp.on{border-color:var(--accent); background:var(--accent-bg); color:var(--accent); font-weight:500}
+.mp input{width:18px; height:18px; accent-color:var(--accent); margin:0}
+.nav{display:flex; gap:16px; font-size:14px; margin:0 0 4px}
+.nav a{color:var(--accent); text-decoration:none; font-weight:500}
+.nav a:hover{text-decoration:underline}
+.step{font-size:14px; color:var(--ink2); margin:0 0 12px}
+.grid{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; width:100%}
+.g{border:1px solid var(--line); border-radius:8px; padding:4px 2px}
+.gs{font-size:26px; line-height:1.5}
+.gl{font-size:11px; color:var(--accent); font-weight:500; letter-spacing:1px}
+.lhead{font-size:14px; color:var(--ink2); margin-bottom:6px}
+.letters{display:flex; gap:8px; align-items:center; margin-bottom:12px; overflow-x:auto; padding-bottom:8px; scrollbar-width:thin}
+.chip{
+  font:inherit; font-size:22px; min-width:48px; height:44px; padding:0 10px; flex-shrink:0;
+  border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); cursor:pointer;
+}
+.chip[aria-pressed="true"]{background:var(--accent-bg); border-color:var(--accent); color:var(--accent)}
+.card{
+  width:100%; min-height:480px; background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:20px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; cursor:pointer; font:inherit; color:inherit; touch-action:pan-y;
+}
+.matra{font-size:clamp(96px,32vw,140px); line-height:1.5; color:var(--accent); font-weight:500}
+.vrow{display:flex; align-items:baseline; gap:12px; margin-top:2px}
+.vrow small{font-size:14px; color:var(--ink2)}
+.vowel{font-size:46px; font-weight:500}
+.sound{font-size:42px; font-weight:700; letter-spacing:5px; color:var(--accent); margin-top:2px}
+.pos{font-size:14px; color:var(--ink2); margin-top:10px}
+.cmp{width:100%; margin-top:12px; border:1px dashed var(--line); border-radius:10px; padding:6px 12px; text-align:left}
+.cmp h3{font-size:12px; font-weight:500; color:var(--ink2); margin:2px 0 4px}
+.row{display:flex; gap:10px; align-items:baseline; padding:3px 0; flex-wrap:wrap}
+.rl{width:78px; font-size:13px; color:var(--ink2); flex-shrink:0}
+.rt{font-size:19px}
+.rn{font-size:12px; color:var(--ink2)}
+.hint{font-size:13px; color:var(--ink2); margin-top:14px}
+.back{display:none; flex-direction:column; align-items:center; gap:10px}
+.card.flipped .front{display:none}
+.card.flipped .back{display:flex}
+.name{font-size:30px; font-weight:500}
+.example{font-size:64px; line-height:1.4}
+.exsound{font-size:26px; font-weight:700; letter-spacing:4px; color:var(--accent)}
+.eq{font-size:20px; color:var(--ink2)}
+.note{font-size:16px; color:var(--ink2)}
+.words{font-size:20px; margin-top:6px}
+.controls{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:12px}
+.btn{
+  font:inherit; font-size:16px; height:48px; border-radius:10px; cursor:pointer;
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+}
+.btn.main{background:var(--accent); color:var(--card); border-color:var(--accent)}
+.btn.wide{grid-column:1/-1}
+.btn:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.foot{font-size:13px; color:var(--ink2); text-align:center; margin-top:14px}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<script>
+window.onerror=function(m,u,l,c){var d=document.createElement("div");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff3f3;color:#a00;border:1px solid #a00;border-radius:8px;padding:8px;font:13px system-ui";d.textContent="Error: "+m+" (line "+l+") - please send me this message";document.body.appendChild(d);};
+</script>
+<main>
+  <nav class="nav"><a href="index.html">Home</a><a href="quiz.html">Take the quiz</a></nav>
+  <h1>Tamil vowel signs (உயிர்மெய் குறியீடுகள்)</h1>
+  <div class="modes" role="group" aria-label="Learning step">
+    <button class="mode" data-m="vowels" type="button">1 · Vowels</button>
+    <button class="mode" data-m="cons" type="button">2 · Consonants</button>
+    <button class="mode" data-m="signs" type="button">3 · Vowel signs</button>
+    <button class="mode mix" data-m="mix" type="button">🎲 Random test: mix of all three</button>
+  </div>
+  <p class="step" id="step"></p>
+  <div class="mixopts" id="mixopts" role="group" aria-label="Parts to include in the random test"></div>
+  <div class="bar">
+    <span class="count" id="count"></span>
+    <span class="tag" id="tag"></span>
+  </div>
+  <div class="lhead" id="lhead">Show on a letter (swipe the row to see all)</div>
+  <div class="letters" id="letters" role="group" aria-label="Show sign on a letter"></div>
+  <button class="card" id="card" aria-live="polite" aria-label="Flashcard, tap to flip">
+    <div class="front">
+      <div class="matra" id="glyph"></div>
+      <div class="vrow" id="vrow"><small id="lab"></small><span class="vowel" id="vowel"></span></div>
+      <div class="sound" id="sound"></div>
+      <div class="pos" id="pos"></div>
+      <div class="cmp" id="cmpf"></div>
+      <div class="hint" id="hint">Tap the card to see examples</div>
+    </div>
+    <div class="back">
+      <div class="name" id="name"></div>
+      <div class="grid" id="grid"></div>
+      <div class="example" id="example"></div>
+      <div class="exsound" id="exsound"></div>
+      <div class="eq" id="eq"></div>
+      <div class="note" id="note"></div>
+      <div class="words" id="words"></div>
+      <div class="cmp" id="cmpb"></div>
+    </div>
+  </button>
+  <div class="controls">
+    <button class="btn" id="prev">Previous</button>
+    <button class="btn main" id="flip">Flip</button>
+    <button class="btn" id="next">Next</button>
+    <button class="btn wide" id="shuffle">Shuffle cards</button>
+  </div>
+  <p class="foot">Short = குறில் (1 beat). Long = நெடில் (2 beats). ≈ means nearest matching letter. Keyboard: arrows to move, space to flip. Version 6.</p>
+</main>
+<script>
+var DATA=[
+ {
+  "slot": "inh",
+  "s": "A",
+  "k": "short",
+  "w": "அம்மா, அப்பா",
+  "m": "",
+  "v": "அ",
+  "inh": 1,
+  "n": "அ: no sign needed",
+  "pos": "every consonant already has அ inside",
+  "t": "குறில் (short)"
+ },
+ {
+  "slot": "aa",
+  "s": "AA",
+  "k": "long",
+  "w": "பாடம், காலம்",
+  "m": "ா",
+  "v": "ஆ",
+  "n": "ஆ குறியீடு",
+  "pos": "after the letter",
+  "t": "நெடில் (long)"
+ },
+ {
+  "slot": "i",
+  "s": "I",
+  "k": "short",
+  "w": "கிளி, பிள்ளை",
+  "m": "ி",
+  "v": "இ",
+  "n": "இ குறியீடு",
+  "pos": "above the letter",
+  "t": "குறில் (short)"
+ },
+ {
+  "slot": "ee",
+  "s": "EE",
+  "k": "long",
+  "w": "தீ, மீன்",
+  "m": "ீ",
+  "v": "ஈ",
+  "n": "ஈ குறியீடு",
+  "pos": "above the letter, curled",
+  "t": "நெடில் (long)"
+ },
+ {
+  "slot": "u",
+  "s": "U",
+  "k": "short",
+  "w": "குடை, புலி",
+  "m": "ு",
+  "v": "உ",
+  "n": "உ குறியீடு",
+  "pos": "below or after the letter (changes by letter)",
+  "t": "குறில் (short)"
+ },
+ {
+  "slot": "oo",
+  "s": "OO",
+  "k": "long",
+  "w": "பூ, கூடை",
+  "m": "ூ",
+  "v": "ஊ",
+  "n": "ஊ குறியீடு",
+  "pos": "below or after the letter (changes by letter)",
+  "t": "நெடில் (long)"
+ },
+ {
+  "slot": "e",
+  "s": "E",
+  "k": "short",
+  "w": "செடி, பெட்டி",
+  "m": "ெ",
+  "v": "எ",
+  "n": "எ குறியீடு",
+  "pos": "before the letter, one hook",
+  "t": "குறில் (short)"
+ },
+ {
+  "slot": "ae",
+  "s": "AY",
+  "k": "long",
+  "w": "தேன், மேகம்",
+  "m": "ே",
+  "v": "ஏ",
+  "n": "ஏ குறியீடு",
+  "pos": "before the letter, two hooks",
+  "t": "நெடில் (long)"
+ },
+ {
+  "slot": "ai",
+  "s": "AI",
+  "k": "long",
+  "w": "கை, மலை",
+  "m": "ை",
+  "v": "ஐ",
+  "n": "ஐ குறியீடு",
+  "pos": "before the letter, with a leaf shape",
+  "t": "நெடில் (long)"
+ },
+ {
+  "slot": "o",
+  "s": "O",
+  "k": "short",
+  "w": "கொடி, பொம்மை",
+  "m": "ொ",
+  "v": "ஒ",
+  "n": "ஒ குறியீடு",
+  "pos": "before and after the letter",
+  "t": "குறில் (short)",
+  "note": "ொ = ெ + ா"
+ },
+ {
+  "slot": "oh",
+  "s": "OH",
+  "k": "long",
+  "w": "கோடு, மோர்",
+  "m": "ோ",
+  "v": "ஓ",
+  "n": "ஓ குறியீடு",
+  "pos": "before and after the letter",
+  "t": "நெடில் (long)",
+  "note": "ோ = ே + ா"
+ },
+ {
+  "slot": "au",
+  "s": "AU",
+  "k": "long",
+  "w": "கௌரி, சௌகரியம்",
+  "m": "ௌ",
+  "v": "ஔ",
+  "n": "ஔ குறியீடு",
+  "pos": "before and after the letter",
+  "t": "நெடில் (long)",
+  "note": "ௌ = ெ + ள"
+ },
+ {
+  "slot": "vir",
+  "s": "",
+  "k": "other",
+  "w": "மீன், கண்",
+  "m": "்",
+  "v": "–",
+  "pulli": 1,
+  "n": "புள்ளி (pulli)",
+  "pos": "a small mark that removes the vowel",
+  "t": "மெய் (pure consonant)"
+ }
+];
+var LETTERS=[{"c": "◌", "l": "", "key": ""}, {"c": "க", "l": "K", "key": "K"}, {"c": "ங", "l": "NG", "key": "NG"}, {"c": "ச", "l": "CH", "key": "CH"}, {"c": "ஞ", "l": "NY", "key": "NY"}, {"c": "ட", "l": "T", "key": "TT"}, {"c": "ண", "l": "NN", "key": "NN"}, {"c": "த", "l": "TH", "key": "T"}, {"c": "ந", "l": "NH", "key": "N"}, {"c": "ப", "l": "P", "key": "P"}, {"c": "ம", "l": "M", "key": "M"}, {"c": "ய", "l": "Y", "key": "Y"}, {"c": "ர", "l": "R", "key": "R"}, {"c": "ல", "l": "L", "key": "L"}, {"c": "வ", "l": "V", "key": "V"}, {"c": "ழ", "l": "ZH", "key": "ZH"}, {"c": "ள", "l": "LL", "key": "LL"}, {"c": "ற", "l": "RR", "key": "RR"}, {"c": "ன", "l": "N", "key": "N2"}];
+var VIRAMA="்", VOWEL_A="அ", DEF_C="க", DEF_L="K";
+var ALL={"Hindi": {"signs": {"aa": "ा", "i": "ि", "ee": "ी", "u": "ु", "oo": "ू", "ri": "ृ", "ae": "े", "ai": "ै", "oh": "ो", "au": "ौ", "am": "ं", "ah": "ः"}, "vowels": {"inh": "अ", "aa": "आ", "i": "इ", "ee": "ई", "u": "उ", "oo": "ऊ", "ri": "ऋ", "ae": "ए", "ai": "ऐ", "oh": "ओ", "au": "औ", "am": "अं", "ah": "अः"}, "vir": "्", "cons": [{"c": "क", "key": "K"}, {"c": "ख", "key": "KH"}, {"c": "ग", "key": "G"}, {"c": "घ", "key": "GH"}, {"c": "ङ", "key": "NG"}, {"c": "च", "key": "CH"}, {"c": "छ", "key": "CHH"}, {"c": "ज", "key": "J"}, {"c": "झ", "key": "JH"}, {"c": "ञ", "key": "NY"}, {"c": "ट", "key": "TT"}, {"c": "ठ", "key": "TTH"}, {"c": "ड", "key": "DD"}, {"c": "ढ", "key": "DDH"}, {"c": "ण", "key": "NN"}, {"c": "त", "key": "T"}, {"c": "थ", "key": "TH"}, {"c": "द", "key": "D"}, {"c": "ध", "key": "DH"}, {"c": "न", "key": "N"}, {"c": "प", "key": "P"}, {"c": "फ", "key": "PH"}, {"c": "ब", "key": "B"}, {"c": "भ", "key": "BH"}, {"c": "म", "key": "M"}, {"c": "य", "key": "Y"}, {"c": "र", "key": "R"}, {"c": "ल", "key": "L"}, {"c": "व", "key": "V"}, {"c": "श", "key": "SH"}, {"c": "ष", "key": "SHH"}, {"c": "स", "key": "S"}, {"c": "ह", "key": "H"}, {"c": "क्ष", "key": "KSH"}, {"c": "त्र", "key": "TR"}, {"c": "ज्ञ", "key": "GY"}]}, "Tamil": {"signs": {"aa": "ா", "i": "ி", "ee": "ீ", "u": "ு", "oo": "ூ", "e": "ெ", "ae": "ே", "ai": "ை", "o": "ொ", "oh": "ோ", "au": "ௌ"}, "vowels": {"inh": "அ", "aa": "ஆ", "i": "இ", "ee": "ஈ", "u": "உ", "oo": "ஊ", "e": "எ", "ae": "ஏ", "ai": "ஐ", "o": "ஒ", "oh": "ஓ", "au": "ஔ"}, "vir": "்", "cons": [{"c": "க", "key": "K"}, {"c": "ங", "key": "NG"}, {"c": "ச", "key": "CH"}, {"c": "ஞ", "key": "NY"}, {"c": "ட", "key": "TT"}, {"c": "ண", "key": "NN"}, {"c": "த", "key": "T"}, {"c": "ந", "key": "N"}, {"c": "ப", "key": "P"}, {"c": "ம", "key": "M"}, {"c": "ய", "key": "Y"}, {"c": "ர", "key": "R"}, {"c": "ல", "key": "L"}, {"c": "வ", "key": "V"}, {"c": "ழ", "key": "ZH"}, {"c": "ள", "key": "LL"}, {"c": "ற", "key": "RR"}, {"c": "ன", "key": "N2"}]}, "Telugu": {"signs": {"aa": "ా", "i": "ి", "ee": "ీ", "u": "ు", "oo": "ూ", "ri": "ృ", "e": "ె", "ae": "ే", "ai": "ై", "o": "ొ", "oh": "ో", "au": "ౌ", "am": "ం", "ah": "ః"}, "vowels": {"inh": "అ", "aa": "ఆ", "i": "ఇ", "ee": "ఈ", "u": "ఉ", "oo": "ఊ", "ri": "ఋ", "e": "ఎ", "ae": "ఏ", "ai": "ఐ", "o": "ఒ", "oh": "ఓ", "au": "ఔ", "am": "అం", "ah": "అః"}, "vir": "్", "cons": [{"c": "క", "key": "K"}, {"c": "ఖ", "key": "KH"}, {"c": "గ", "key": "G"}, {"c": "ఘ", "key": "GH"}, {"c": "ఙ", "key": "NG"}, {"c": "చ", "key": "CH"}, {"c": "ఛ", "key": "CHH"}, {"c": "జ", "key": "J"}, {"c": "ఝ", "key": "JH"}, {"c": "ఞ", "key": "NY"}, {"c": "ట", "key": "TT"}, {"c": "ఠ", "key": "TTH"}, {"c": "డ", "key": "DD"}, {"c": "ఢ", "key": "DDH"}, {"c": "ణ", "key": "NN"}, {"c": "త", "key": "T"}, {"c": "థ", "key": "TH"}, {"c": "ద", "key": "D"}, {"c": "ధ", "key": "DH"}, {"c": "న", "key": "N"}, {"c": "ప", "key": "P"}, {"c": "ఫ", "key": "PH"}, {"c": "బ", "key": "B"}, {"c": "భ", "key": "BH"}, {"c": "మ", "key": "M"}, {"c": "య", "key": "Y"}, {"c": "ర", "key": "R"}, {"c": "ల", "key": "L"}, {"c": "వ", "key": "V"}, {"c": "శ", "key": "SH"}, {"c": "ష", "key": "SHH"}, {"c": "స", "key": "S"}, {"c": "హ", "key": "H"}, {"c": "ళ", "key": "LL"}, {"c": "క్ష", "key": "KSH"}, {"c": "ఱ", "key": "RR"}]}, "Kannada": {"signs": {"aa": "ಾ", "i": "ಿ", "ee": "ೀ", "u": "ು", "oo": "ೂ", "ri": "ೃ", "e": "ೆ", "ae": "ೇ", "ai": "ೈ", "o": "ೊ", "oh": "ೋ", "au": "ೌ", "am": "ಂ", "ah": "ಃ"}, "vowels": {"inh": "ಅ", "aa": "ಆ", "i": "ಇ", "ee": "ಈ", "u": "ಉ", "oo": "ಊ", "ri": "ಋ", "e": "ಎ", "ae": "ಏ", "ai": "ಐ", "o": "ಒ", "oh": "ಓ", "au": "ಔ", "am": "ಅಂ", "ah": "ಅಃ"}, "vir": "್", "cons": [{"c": "ಕ", "key": "K"}, {"c": "ಖ", "key": "KH"}, {"c": "ಗ", "key": "G"}, {"c": "ಘ", "key": "GH"}, {"c": "ಙ", "key": "NG"}, {"c": "ಚ", "key": "CH"}, {"c": "ಛ", "key": "CHH"}, {"c": "ಜ", "key": "J"}, {"c": "ಝ", "key": "JH"}, {"c": "ಞ", "key": "NY"}, {"c": "ಟ", "key": "TT"}, {"c": "ಠ", "key": "TTH"}, {"c": "ಡ", "key": "DD"}, {"c": "ಢ", "key": "DDH"}, {"c": "ಣ", "key": "NN"}, {"c": "ತ", "key": "T"}, {"c": "ಥ", "key": "TH"}, {"c": "ದ", "key": "D"}, {"c": "ಧ", "key": "DH"}, {"c": "ನ", "key": "N"}, {"c": "ಪ", "key": "P"}, {"c": "ಫ", "key": "PH"}, {"c": "ಬ", "key": "B"}, {"c": "ಭ", "key": "BH"}, {"c": "ಮ", "key": "M"}, {"c": "ಯ", "key": "Y"}, {"c": "ರ", "key": "R"}, {"c": "ಲ", "key": "L"}, {"c": "ವ", "key": "V"}, {"c": "ಶ", "key": "SH"}, {"c": "ಷ", "key": "SHH"}, {"c": "ಸ", "key": "S"}, {"c": "ಹ", "key": "H"}, {"c": "ಳ", "key": "LL"}]}, "Malayalam": {"signs": {"aa": "ാ", "i": "ി", "ee": "ീ", "u": "ു", "oo": "ൂ", "ri": "ൃ", "e": "െ", "ae": "േ", "ai": "ൈ", "o": "ൊ", "oh": "ോ", "au": "ൌ", "am": "ം", "ah": "ഃ"}, "vowels": {"inh": "അ", "aa": "ആ", "i": "ഇ", "ee": "ഈ", "u": "ഉ", "oo": "ഊ", "ri": "ഋ", "e": "എ", "ae": "ഏ", "ai": "ഐ", "o": "ഒ", "oh": "ഓ", "au": "ഔ", "am": "അം", "ah": "അഃ"}, "vir": "്", "cons": [{"c": "ക", "key": "K"}, {"c": "ഖ", "key": "KH"}, {"c": "ഗ", "key": "G"}, {"c": "ഘ", "key": "GH"}, {"c": "ങ", "key": "NG"}, {"c": "ച", "key": "CH"}, {"c": "ഛ", "key": "CHH"}, {"c": "ജ", "key": "J"}, {"c": "ഝ", "key": "JH"}, {"c": "ഞ", "key": "NY"}, {"c": "ട", "key": "TT"}, {"c": "ഠ", "key": "TTH"}, {"c": "ഡ", "key": "DD"}, {"c": "ഢ", "key": "DDH"}, {"c": "ണ", "key": "NN"}, {"c": "ത", "key": "T"}, {"c": "ഥ", "key": "TH"}, {"c": "ദ", "key": "D"}, {"c": "ധ", "key": "DH"}, {"c": "ന", "key": "N"}, {"c": "പ", "key": "P"}, {"c": "ഫ", "key": "PH"}, {"c": "ബ", "key": "B"}, {"c": "ഭ", "key": "BH"}, {"c": "മ", "key": "M"}, {"c": "യ", "key": "Y"}, {"c": "ര", "key": "R"}, {"c": "ല", "key": "L"}, {"c": "വ", "key": "V"}, {"c": "ശ", "key": "SH"}, {"c": "ഷ", "key": "SHH"}, {"c": "സ", "key": "S"}, {"c": "ഹ", "key": "H"}, {"c": "ള", "key": "LL"}, {"c": "ഴ", "key": "ZH"}, {"c": "റ", "key": "RR"}]}};
+var SELF="Tamil";
+var ORDER=["Hindi","Tamil","Telugu","Kannada","Malayalam"];
+var FB={KH:"K",G:"K",GH:"K",CHH:"CH",J:"CH",JH:"CH",TTH:"TT",DD:"TT",DDH:"TT",TH:"T",D:"T",DH:"T",PH:"P",B:"P",BH:"P",SH:"CH",SHH:"CH",S:"CH",N2:"N",LL:"L",RR:"R",KSH:"K",GY:"NY"};
+var GROUP={K:"Velar (throat)",KH:"Velar (throat)",G:"Velar (throat)",GH:"Velar (throat)",NG:"Velar (throat)",
+ CH:"Palatal (palate)",CHH:"Palatal (palate)",J:"Palatal (palate)",JH:"Palatal (palate)",NY:"Palatal (palate)",
+ TT:"Retroflex (tongue curled back)",TTH:"Retroflex (tongue curled back)",DD:"Retroflex (tongue curled back)",DDH:"Retroflex (tongue curled back)",NN:"Retroflex (tongue curled back)",ZH:"Retroflex (tongue curled back)",LL:"Retroflex (tongue curled back)",
+ T:"Dental (teeth)",TH:"Dental (teeth)",D:"Dental (teeth)",DH:"Dental (teeth)",N:"Dental (teeth)",N2:"Dental (teeth)",
+ P:"Labial (lips)",PH:"Labial (lips)",B:"Labial (lips)",BH:"Labial (lips)",M:"Labial (lips)",
+ Y:"Semivowel",R:"Semivowel",L:"Semivowel",V:"Semivowel",RR:"Semivowel",
+ SH:"Sibilant or h",SHH:"Sibilant or h",S:"Sibilant or h",H:"Sibilant or h",
+ KSH:"Conjunct (joined letters)",TR:"Conjunct (joined letters)",GY:"Conjunct (joined letters)"};
+var STEPS={
+ vowels:"Step 1: learn the vowels. Flip a card to see the sign each vowel turns into.",
+ cons:"Step 2: learn the consonants. Flip a card to see it with every vowel.",
+ signs:"Step 3: see how a vowel sign changes a consonant. Pick any consonant below.",
+ mix:"Random test. Choose which parts to include below, say the sound, then tap the card to check."};
+var CIRC="\u25CC";
+var mode="vowels", cur="vowels", idx=0, flipped=false, letter=0, order=[];
+var mixSel={vowels:true,cons:true,signs:true};
+var $=function(id){return document.getElementById(id)};
+
+var lettersBox=document.querySelector(".letters");
+LETTERS.forEach(function(L,i){
+  var b=document.createElement("button");
+  b.className="chip"; b.type="button"; b.textContent=L.c;
+  b.setAttribute("aria-pressed", i===letter);
+  b.setAttribute("aria-label", i===0?"Dotted circle":"Letter "+L.c);
+  b.onclick=function(){
+    letter=i; flipped=false;
+    Array.prototype.forEach.call(lettersBox.querySelectorAll(".chip"),function(x,j){x.setAttribute("aria-pressed", j===i)});
+    render();
+  };
+  lettersBox.appendChild(b);
+});
+Array.prototype.forEach.call(document.querySelectorAll(".mode"),function(b){
+  b.onclick=function(){setMode(b.getAttribute("data-m"));};
+});
+
+function findC(sc,key){
+  var i;
+  for(i=0;i<sc.cons.length;i++) if(sc.cons[i].key===key) return {c:sc.cons[i].c,approx:false};
+  var fb=FB[key];
+  if(fb) for(i=0;i<sc.cons.length;i++) if(sc.cons[i].key===fb) return {c:sc.cons[i].c,approx:true};
+  return null;
+}
+function addRow(box,name,txt,note){
+  var r=document.createElement("div"); r.className="row";
+  var a=document.createElement("span"); a.className="rl"; a.textContent=name;
+  var b=document.createElement("span"); b.className="rt"; b.textContent=txt;
+  r.appendChild(a); r.appendChild(b);
+  if(note){var n=document.createElement("span"); n.className="rn"; n.textContent=note; r.appendChild(n);}
+  box.appendChild(r);
+}
+function heading(box,t){
+  box.textContent="";
+  var h=document.createElement("h3"); h.textContent=t; box.appendChild(h);
+}
+function buildCmp(box,d,useL){
+  var key=useL>0?LETTERS[useL].key:null;
+  heading(box, cur==="vowels"?"Same vowel in other languages":(useL===0?"Same sign in other languages":"Same syllable in other languages (\u2248 = nearest letter)"));
+  ORDER.forEach(function(nm){
+    if(nm===SELF) return;
+    var sc=ALL[nm], slot=d.slot, note="", txt;
+    if(nm==="Hindi"){
+      if(slot==="e"){slot="ae"; note="Hindi has no short e";}
+      else if(slot==="o"){slot="oh"; note="Hindi has no short o";}
+    }
+    var mark=slot==="vir"?sc.vir:(slot==="inh"?"":sc.signs[slot]);
+    var vow=sc.vowels[slot];
+    if(mark===undefined){ txt="\u2014"; note="no such sign in "+nm; }
+    else if(useL===0){
+      if(slot==="inh") txt=vow+" (no sign)";
+      else if(slot==="vir") txt=CIRC+mark;
+      else txt=vow+"  "+CIRC+mark;
+    } else {
+      var f=findC(sc,key);
+      if(!f){ txt="\u2014"; note="no matching letter"; }
+      else txt=(f.approx?"\u2248":"")+f.c+(slot==="inh"?"":mark)+(slot==="inh"||slot==="vir"?"":"  ("+CIRC+mark+")");
+    }
+    addRow(box,nm,txt,note);
+  });
+}
+function buildCmpCons(box,L){
+  heading(box,"Same letter in other languages (\u2248 = nearest letter)");
+  ORDER.forEach(function(nm){
+    if(nm===SELF) return;
+    var f=findC(ALL[nm],L.key);
+    if(!f) addRow(box,nm,"\u2014","no matching letter");
+    else addRow(box,nm,(f.approx?"\u2248":"")+f.c,"");
+  });
+}
+function show(id,on){ $(id).style.display=on?"":"none"; }
+
+function renderVow(d,it){
+  var useL=cur==="signs"?(mode==="mix"?it.l:letter):0, L=LETTERS[useL];
+  var base=useL===0?DEF_C:L.c, baseLat=useL===0?DEF_L:L.l;
+  var tag=$("tag"); tag.textContent=d.t; tag.className="tag "+d.k;
+  if(cur==="vowels"){
+    $("glyph").textContent=d.v;
+    $("sound").textContent=d.s;
+    $("lab").textContent=d.inh?"Sign:":"Becomes the sign:";
+    $("vowel").textContent=d.inh?"none":(d.pulli?CIRC+d.m:CIRC+d.m);
+    $("pos").textContent=d.inh?d.pos:"Sign position: "+d.pos;
+    $("name").textContent="Vowel "+d.v;
+  } else {
+    if(d.inh){ $("glyph").textContent=base; $("sound").textContent=baseLat+d.s; }
+    else { $("glyph").textContent=L.c+d.m; $("sound").textContent=(L.l+d.s)||"no vowel"; }
+    $("lab").textContent=d.pulli?"Removes the vowel:":"Same as vowel";
+    $("vowel").textContent=d.v;
+    $("pos").textContent=(d.inh?"":"Position: ")+d.pos;
+    $("name").textContent=d.n;
+  }
+  if(mode==="mix") $("name").textContent=$("name").textContent+" \u00b7 "+$("sound").textContent;
+  show("grid",false); show("example",true); show("exsound",true); show("eq",true); show("note",true); show("words",true);
+  $("example").textContent=base+d.m;
+  $("exsound").textContent=d.pulli?baseLat:baseLat+d.s;
+  if(d.inh) $("eq").textContent=base+" = "+base+VIRAMA+" + "+VOWEL_A;
+  else $("eq").textContent=base+" + "+CIRC+d.m+" = "+base+d.m;
+  $("note").textContent=d.note||"";
+  $("words").textContent="Words: "+d.w;
+  buildCmp($("cmpf"),d,useL); buildCmp($("cmpb"),d,useL);
+}
+function renderCons(j){
+  var L=LETTERS[j], g=GROUP[L.key]||"Other";
+  var tag=$("tag"); tag.textContent=g; tag.className="tag other";
+  $("glyph").textContent=L.c;
+  $("lab").textContent="Inherent vowel";
+  $("vowel").textContent=VOWEL_A;
+  $("sound").textContent=L.l+"A";
+  $("pos").textContent="Sound group: "+g;
+  $("name").textContent=mode==="mix"?L.c+" \u00b7 "+L.l+"A":L.c+" with every vowel";
+  show("grid",true); show("example",false); show("exsound",false); show("eq",false); show("note",false); show("words",false);
+  var gr=$("grid"); gr.textContent="";
+  DATA.forEach(function(d){
+    var cell=document.createElement("div"); cell.className="g";
+    var s=document.createElement("div"); s.className="gs";
+    var l=document.createElement("div"); l.className="gl";
+    if(d.inh){ s.textContent=L.c; l.textContent=L.l+"A"; }
+    else if(d.pulli){ s.textContent=L.c+d.m; l.textContent=L.l; }
+    else { s.textContent=L.c+d.m; l.textContent=L.l+d.s; }
+    cell.appendChild(s); cell.appendChild(l); gr.appendChild(cell);
+  });
+  buildCmpCons($("cmpf"),L); buildCmpCons($("cmpb"),L);
+}
+function shuffleArr(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function buildOrder(){
+  order=[]; var i,k;
+  if(mode==="cons"){ for(i=1;i<LETTERS.length;i++) order.push({m:"cons",i:i}); }
+  else if(mode==="mix"){
+    for(k=0;k<DATA.length;k++){
+      if(mixSel.vowels&&DATA[k].slot!=="vir") order.push({m:"vowels",i:k});
+      if(mixSel.signs) order.push({m:"signs",i:k,l:1+Math.floor(Math.random()*(LETTERS.length-1))});
+    }
+    if(mixSel.cons) for(i=1;i<LETTERS.length;i++) order.push({m:"cons",i:i});
+    shuffleArr(order);
+  } else { for(k=0;k<DATA.length;k++){ if(mode==="vowels"&&DATA[k].slot==="vir") continue; order.push({m:mode,i:k}); } }
+}
+function render(){
+  var it=order[idx]; cur=it.m; var test=mode==="mix";
+  show("lhead",mode==="signs"); show("letters",mode==="signs"); show("mixopts",mode==="mix");
+  Array.prototype.forEach.call(document.querySelectorAll(".mode"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-m")===mode);});
+  $("step").textContent=STEPS[mode];
+  $("count").textContent=(idx+1)+" / "+order.length;
+  if(cur==="cons") renderCons(it.i); else renderVow(DATA[it.i],it);
+  show("vrow",!test); show("sound",!test); show("pos",!test); show("cmpf",!test);
+  $("hint").textContent=test?"Say the sound out loud, then tap to check":"Tap the card to see examples";
+  if(test&&!flipped){ var tg=$("tag"); tg.textContent=cur==="vowels"?"Vowel":(cur==="cons"?"Consonant":"Vowel sign"); tg.className="tag other"; }
+  $("card").classList.toggle("flipped",flipped);
+}
+function setMode(m){mode=m; idx=0; flipped=false; buildOrder(); render();}
+function flip(){flipped=!flipped; render();}
+function next(){idx=(idx+1)%order.length; flipped=false; if(mode==="mix"&&idx===0) buildOrder(); render();}
+function prev(){idx=(idx-1+order.length)%order.length; flipped=false; render();}
+function shuffle(){
+  if(mode==="mix"){ buildOrder(); idx=0; flipped=false; render(); return; }
+  for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t;}
+  idx=0; flipped=false; render();
+}
+$("card").onclick=flip;
+$("flip").onclick=flip;
+$("next").onclick=next;
+$("prev").onclick=prev;
+$("shuffle").onclick=shuffle;
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight")next();
+  else if(e.key==="ArrowLeft")prev();
+  else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();flip();}
+});
+var sx=null;
+$("card").addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
+$("card").addEventListener("touchend",function(e){
+  if(sx===null)return;
+  var dx=e.changedTouches[0].clientX-sx; sx=null;
+  if(Math.abs(dx)>50){ if(dx<0)next(); else prev(); }
+});
+(function(){
+  var box=$("mixopts");
+  [["vowels","Vowels"],["cons","Consonants"],["signs","Vowel signs"]].forEach(function(t){
+    var lab=document.createElement("label"); lab.className="mp on";
+    var inp=document.createElement("input"); inp.type="checkbox"; inp.checked=true;
+    var sp=document.createElement("span"); sp.textContent=t[1];
+    lab.appendChild(inp); lab.appendChild(sp);
+    inp.onchange=function(){
+      var n=(mixSel.vowels?1:0)+(mixSel.cons?1:0)+(mixSel.signs?1:0);
+      if(!inp.checked&&n<=1){ inp.checked=true; return; }
+      mixSel[t[0]]=inp.checked; lab.className="mp"+(inp.checked?" on":"");
+      buildOrder(); idx=0; flipped=false; render();
+    };
+    box.appendChild(lab);
+  });
+})();
+buildOrder(); render();
+</script>
+</body>
+</html>
