@@ -84,7 +84,7 @@ window.onerror=function(m,u,l){var d=document.createElement("div");d.style.cssTe
   <section id="setup">
     <p class="sub">Choose your settings, then press Start. You see a letter and pick the matching one in another language, or see a consonant + vowel and pick the vowel sign that joins them.</p>
     <fieldset><legend>Question language (the letter you see)</legend><div class="pills" id="qlang"></div></fieldset>
-    <fieldset id="alangbox"><legend>Find it in (pick one or more)</legend><div class="pills" id="alang"></div><p class="note" id="alangnote" hidden>Not needed for "Pick the vowel sign (consonant + vowel)": those questions stay in the question language.</p></fieldset>
+    <fieldset id="alangbox"><legend>Find it in (pick one or more)</legend><div class="pills" id="alang"></div><p class="note" id="alangnote" hidden>Not needed for "Pick the vowel sign (consonant + vowel)" and "Find the vowel (from a signed letter)": those stay in the question language.</p></fieldset>
     <fieldset><legend>Number of choices</legend><div class="pills" id="nch"></div></fieldset>
     <fieldset><legend>What to ask (pick one or more)</legend><div class="pills" id="types"></div></fieldset>
     <fieldset><legend>Questions in one round</legend><div class="pills" id="len"></div></fieldset>
@@ -115,20 +115,20 @@ window.onerror=function(m,u,l){var d=document.createElement("div");d.style.cssTe
       <button class="btn" id="tosettings" type="button">Change settings</button>
     </div>
   </section>
-  <p class="foot"><a href="index.html" style="color:inherit">All languages</a> &middot; Quiz version 3. Keys: 1 to 5 to answer, Enter for next.</p>
+  <p class="foot"><a href="index.html" style="color:inherit">All languages</a> &middot; Quiz version 4. Keys: 1 to 5 to answer, Enter for next.</p>
 </main>
 <script>
 var S={"Hindi": {"code": "hi", "cons": [{"c": "क", "l": "K", "key": "K"}, {"c": "ख", "l": "KH", "key": "KH"}, {"c": "ग", "l": "G", "key": "G"}, {"c": "घ", "l": "GH", "key": "GH"}, {"c": "ङ", "l": "NG", "key": "NG"}, {"c": "च", "l": "CH", "key": "CH"}, {"c": "छ", "l": "CHH", "key": "CHH"}, {"c": "ज", "l": "J", "key": "J"}, {"c": "झ", "l": "JH", "key": "JH"}, {"c": "ञ", "l": "NY", "key": "NY"}, {"c": "ट", "l": "TT", "key": "TT"}, {"c": "ठ", "l": "TTH", "key": "TTH"}, {"c": "ड", "l": "DD", "key": "DD"}, {"c": "ढ", "l": "DDH", "key": "DDH"}, {"c": "ण", "l": "NN", "key": "NN"}, {"c": "त", "l": "T", "key": "T"}, {"c": "थ", "l": "TH", "key": "TH"}, {"c": "द", "l": "D", "key": "D"}, {"c": "ध", "l": "DH", "key": "DH"}, {"c": "न", "l": "N", "key": "N"}, {"c": "प", "l": "P", "key": "P"}, {"c": "फ", "l": "PH", "key": "PH"}, {"c": "ब", "l": "B", "key": "B"}, {"c": "भ", "l": "BH", "key": "BH"}, {"c": "म", "l": "M", "key": "M"}, {"c": "य", "l": "Y", "key": "Y"}, {"c": "र", "l": "R", "key": "R"}, {"c": "ल", "l": "L", "key": "L"}, {"c": "व", "l": "V", "key": "V"}, {"c": "श", "l": "SH", "key": "SH"}, {"c": "ष", "l": "SHH", "key": "SHH"}, {"c": "स", "l": "S", "key": "S"}, {"c": "ह", "l": "H", "key": "H"}, {"c": "क्ष", "l": "KSH", "key": "KSH"}, {"c": "त्र", "l": "TR", "key": "TR"}, {"c": "ज्ञ", "l": "GY", "key": "GY"}], "signs": {"aa": "ा", "i": "ि", "ee": "ी", "u": "ु", "oo": "ू", "ri": "ृ", "ae": "े", "ai": "ै", "oh": "ो", "au": "ौ", "am": "ं", "ah": "ः"}, "vowels": {"inh": "अ", "aa": "आ", "i": "इ", "ee": "ई", "u": "उ", "oo": "ऊ", "ri": "ऋ", "ae": "ए", "ai": "ऐ", "oh": "ओ", "au": "औ", "am": "अं", "ah": "अः"}, "vir": "्"}, "Tamil": {"code": "ta", "cons": [{"c": "க", "l": "K", "key": "K"}, {"c": "ங", "l": "NG", "key": "NG"}, {"c": "ச", "l": "CH", "key": "CH"}, {"c": "ஞ", "l": "NY", "key": "NY"}, {"c": "ட", "l": "T", "key": "TT"}, {"c": "ண", "l": "NN", "key": "NN"}, {"c": "த", "l": "TH", "key": "T"}, {"c": "ந", "l": "NH", "key": "N"}, {"c": "ப", "l": "P", "key": "P"}, {"c": "ம", "l": "M", "key": "M"}, {"c": "ய", "l": "Y", "key": "Y"}, {"c": "ர", "l": "R", "key": "R"}, {"c": "ல", "l": "L", "key": "L"}, {"c": "வ", "l": "V", "key": "V"}, {"c": "ழ", "l": "ZH", "key": "ZH"}, {"c": "ள", "l": "LL", "key": "LL"}, {"c": "ற", "l": "RR", "key": "RR"}, {"c": "ன", "l": "N", "key": "N2"}], "signs": {"aa": "ா", "i": "ி", "ee": "ீ", "u": "ு", "oo": "ூ", "e": "ெ", "ae": "ே", "ai": "ை", "o": "ொ", "oh": "ோ", "au": "ௌ"}, "vowels": {"inh": "அ", "aa": "ஆ", "i": "இ", "ee": "ஈ", "u": "உ", "oo": "ஊ", "e": "எ", "ae": "ஏ", "ai": "ஐ", "o": "ஒ", "oh": "ஓ", "au": "ஔ"}, "vir": "்"}, "Telugu": {"code": "te", "cons": [{"c": "క", "l": "K", "key": "K"}, {"c": "ఖ", "l": "KH", "key": "KH"}, {"c": "గ", "l": "G", "key": "G"}, {"c": "ఘ", "l": "GH", "key": "GH"}, {"c": "ఙ", "l": "NG", "key": "NG"}, {"c": "చ", "l": "CH", "key": "CH"}, {"c": "ఛ", "l": "CHH", "key": "CHH"}, {"c": "జ", "l": "J", "key": "J"}, {"c": "ఝ", "l": "JH", "key": "JH"}, {"c": "ఞ", "l": "NY", "key": "NY"}, {"c": "ట", "l": "TT", "key": "TT"}, {"c": "ఠ", "l": "TTH", "key": "TTH"}, {"c": "డ", "l": "DD", "key": "DD"}, {"c": "ఢ", "l": "DDH", "key": "DDH"}, {"c": "ణ", "l": "NN", "key": "NN"}, {"c": "త", "l": "T", "key": "T"}, {"c": "థ", "l": "TH", "key": "TH"}, {"c": "ద", "l": "D", "key": "D"}, {"c": "ధ", "l": "DH", "key": "DH"}, {"c": "న", "l": "N", "key": "N"}, {"c": "ప", "l": "P", "key": "P"}, {"c": "ఫ", "l": "PH", "key": "PH"}, {"c": "బ", "l": "B", "key": "B"}, {"c": "భ", "l": "BH", "key": "BH"}, {"c": "మ", "l": "M", "key": "M"}, {"c": "య", "l": "Y", "key": "Y"}, {"c": "ర", "l": "R", "key": "R"}, {"c": "ల", "l": "L", "key": "L"}, {"c": "వ", "l": "V", "key": "V"}, {"c": "శ", "l": "SH", "key": "SH"}, {"c": "ష", "l": "SHH", "key": "SHH"}, {"c": "స", "l": "S", "key": "S"}, {"c": "హ", "l": "H", "key": "H"}, {"c": "ళ", "l": "LL", "key": "LL"}, {"c": "క్ష", "l": "KSH", "key": "KSH"}, {"c": "ఱ", "l": "RR", "key": "RR"}], "signs": {"aa": "ా", "i": "ి", "ee": "ీ", "u": "ు", "oo": "ూ", "ri": "ృ", "e": "ె", "ae": "ే", "ai": "ై", "o": "ొ", "oh": "ో", "au": "ౌ", "am": "ం", "ah": "ః"}, "vowels": {"inh": "అ", "aa": "ఆ", "i": "ఇ", "ee": "ఈ", "u": "ఉ", "oo": "ఊ", "ri": "ఋ", "e": "ఎ", "ae": "ఏ", "ai": "ఐ", "o": "ఒ", "oh": "ఓ", "au": "ఔ", "am": "అం", "ah": "అః"}, "vir": "్"}, "Kannada": {"code": "kn", "cons": [{"c": "ಕ", "l": "K", "key": "K"}, {"c": "ಖ", "l": "KH", "key": "KH"}, {"c": "ಗ", "l": "G", "key": "G"}, {"c": "ಘ", "l": "GH", "key": "GH"}, {"c": "ಙ", "l": "NG", "key": "NG"}, {"c": "ಚ", "l": "CH", "key": "CH"}, {"c": "ಛ", "l": "CHH", "key": "CHH"}, {"c": "ಜ", "l": "J", "key": "J"}, {"c": "ಝ", "l": "JH", "key": "JH"}, {"c": "ಞ", "l": "NY", "key": "NY"}, {"c": "ಟ", "l": "TT", "key": "TT"}, {"c": "ಠ", "l": "TTH", "key": "TTH"}, {"c": "ಡ", "l": "DD", "key": "DD"}, {"c": "ಢ", "l": "DDH", "key": "DDH"}, {"c": "ಣ", "l": "NN", "key": "NN"}, {"c": "ತ", "l": "T", "key": "T"}, {"c": "ಥ", "l": "TH", "key": "TH"}, {"c": "ದ", "l": "D", "key": "D"}, {"c": "ಧ", "l": "DH", "key": "DH"}, {"c": "ನ", "l": "N", "key": "N"}, {"c": "ಪ", "l": "P", "key": "P"}, {"c": "ಫ", "l": "PH", "key": "PH"}, {"c": "ಬ", "l": "B", "key": "B"}, {"c": "ಭ", "l": "BH", "key": "BH"}, {"c": "ಮ", "l": "M", "key": "M"}, {"c": "ಯ", "l": "Y", "key": "Y"}, {"c": "ರ", "l": "R", "key": "R"}, {"c": "ಲ", "l": "L", "key": "L"}, {"c": "ವ", "l": "V", "key": "V"}, {"c": "ಶ", "l": "SH", "key": "SH"}, {"c": "ಷ", "l": "SHH", "key": "SHH"}, {"c": "ಸ", "l": "S", "key": "S"}, {"c": "ಹ", "l": "H", "key": "H"}, {"c": "ಳ", "l": "LL", "key": "LL"}], "signs": {"aa": "ಾ", "i": "ಿ", "ee": "ೀ", "u": "ು", "oo": "ೂ", "ri": "ೃ", "e": "ೆ", "ae": "ೇ", "ai": "ೈ", "o": "ೊ", "oh": "ೋ", "au": "ೌ", "am": "ಂ", "ah": "ಃ"}, "vowels": {"inh": "ಅ", "aa": "ಆ", "i": "ಇ", "ee": "ಈ", "u": "ಉ", "oo": "ಊ", "ri": "ಋ", "e": "ಎ", "ae": "ಏ", "ai": "ಐ", "o": "ಒ", "oh": "ಓ", "au": "ಔ", "am": "ಅಂ", "ah": "ಅಃ"}, "vir": "್"}, "Malayalam": {"code": "ml", "cons": [{"c": "ക", "l": "K", "key": "K"}, {"c": "ഖ", "l": "KH", "key": "KH"}, {"c": "ഗ", "l": "G", "key": "G"}, {"c": "ഘ", "l": "GH", "key": "GH"}, {"c": "ങ", "l": "NG", "key": "NG"}, {"c": "ച", "l": "CH", "key": "CH"}, {"c": "ഛ", "l": "CHH", "key": "CHH"}, {"c": "ജ", "l": "J", "key": "J"}, {"c": "ഝ", "l": "JH", "key": "JH"}, {"c": "ഞ", "l": "NY", "key": "NY"}, {"c": "ട", "l": "TT", "key": "TT"}, {"c": "ഠ", "l": "TTH", "key": "TTH"}, {"c": "ഡ", "l": "DD", "key": "DD"}, {"c": "ഢ", "l": "DDH", "key": "DDH"}, {"c": "ണ", "l": "NN", "key": "NN"}, {"c": "ത", "l": "T", "key": "T"}, {"c": "ഥ", "l": "TH", "key": "TH"}, {"c": "ദ", "l": "D", "key": "D"}, {"c": "ധ", "l": "DH", "key": "DH"}, {"c": "ന", "l": "N", "key": "N"}, {"c": "പ", "l": "P", "key": "P"}, {"c": "ഫ", "l": "PH", "key": "PH"}, {"c": "ബ", "l": "B", "key": "B"}, {"c": "ഭ", "l": "BH", "key": "BH"}, {"c": "മ", "l": "M", "key": "M"}, {"c": "യ", "l": "Y", "key": "Y"}, {"c": "ര", "l": "R", "key": "R"}, {"c": "ല", "l": "L", "key": "L"}, {"c": "വ", "l": "V", "key": "V"}, {"c": "ശ", "l": "SH", "key": "SH"}, {"c": "ഷ", "l": "SHH", "key": "SHH"}, {"c": "സ", "l": "S", "key": "S"}, {"c": "ഹ", "l": "H", "key": "H"}, {"c": "ള", "l": "LL", "key": "LL"}, {"c": "ഴ", "l": "ZH", "key": "ZH"}, {"c": "റ", "l": "RR", "key": "RR"}], "signs": {"aa": "ാ", "i": "ി", "ee": "ീ", "u": "ു", "oo": "ൂ", "ri": "ൃ", "e": "െ", "ae": "േ", "ai": "ൈ", "o": "ൊ", "oh": "ോ", "au": "ൌ", "am": "ം", "ah": "ഃ"}, "vowels": {"inh": "അ", "aa": "ആ", "i": "ഇ", "ee": "ഈ", "u": "ഉ", "oo": "ഊ", "ri": "ഋ", "e": "എ", "ae": "ഏ", "ai": "ഐ", "o": "ഒ", "oh": "ഓ", "au": "ഔ", "am": "അം", "ah": "അഃ"}, "vir": "്"}};
 var SND={"inh": "A", "aa": "AA", "i": "I", "ee": "EE", "u": "U", "oo": "OO", "ri": "RI", "e": "E", "ae": "AY", "ai": "AI", "o": "O", "oh": "OH", "au": "AU", "am": "AN", "ah": "AH", "vir": ""};
 var NAMES=["Hindi","Tamil","Telugu","Kannada","Malayalam"];
 var FB={KH:"K",G:"K",GH:"K",CHH:"CH",J:"CH",JH:"CH",TTH:"TT",DD:"TT",DDH:"TT",TH:"T",D:"T",DH:"T",PH:"P",B:"P",BH:"P",SH:"CH",SHH:"CH",S:"CH",N2:"N",LL:"L",RR:"R",KSH:"K",GY:"NY"};
-var TYPES=[["vowels","Vowels"],["cons","Consonants"],["signs","Vowel signs (syllables)"],["build","Pick the vowel sign (consonant + vowel)"],["xbuild","Pick the vowel sign in another language"]];
+var TYPES=[["vowels","Vowels"],["cons","Consonants"],["signs","Vowel signs (syllables)"],["build","Pick the vowel sign (consonant + vowel)"],["xbuild","Pick the vowel sign in another language"],["rvow","Find the vowel (from a signed letter)"],["xrvow","Find the vowel in another language"]];
 /* vowel signs that are easy to confuse; used first as wrong choices */
 var PAIR={i:["ee"],ee:["i"],u:["oo"],oo:["u"],e:["ae","ai"],ae:["e","ai"],ai:["ae","au"],o:["oh","au"],oh:["o","au"],au:["oh","ai"],aa:["oh","ai"],ri:["u","oo"],am:["ah"],ah:["am"]};
 var DOT="\u25CC";
-var cfg={q:"Hindi",ans:{Tamil:true,Telugu:true,Kannada:true,Malayalam:true},n:4,types:{vowels:true,cons:true,signs:true,build:true,xbuild:true},len:10,hint:true};
+var cfg={q:"Hindi",ans:{Tamil:true,Telugu:true,Kannada:true,Malayalam:true},n:4,types:{vowels:true,cons:true,signs:true,build:true,xbuild:true,rvow:true,xrvow:true},len:10,hint:true};
 var $=function(id){return document.getElementById(id)};
-try{var saved=JSON.parse(localStorage.getItem("quizcfg")||"null"); if(saved&&saved.q&&saved.ans&&saved.types){cfg=saved; if(!("build" in cfg.types)) cfg.types.build=true; if(!("xbuild" in cfg.types)) cfg.types.xbuild=true;}}catch(e){}
+try{var saved=JSON.parse(localStorage.getItem("quizcfg")||"null"); if(saved&&saved.q&&saved.ans&&saved.types){cfg=saved; if(!("build" in cfg.types)) cfg.types.build=true; if(!("xbuild" in cfg.types)) cfg.types.xbuild=true; if(!("rvow" in cfg.types)) cfg.types.rvow=true; if(!("xrvow" in cfg.types)) cfg.types.xrvow=true;}}catch(e){}
 /* quiz.html?q=Tamil opens with that question language (used by the flashcard pages) */
 try{var qp=(location.search.match(/[?&]q=([A-Za-z]+)/)||[])[1]; if(qp&&S[qp]){cfg.q=qp; NAMES.forEach(function(n){ if(n!==qp&&cfg.ans[n]===undefined) cfg.ans[n]=true; });}}catch(e){}
 function save(){try{localStorage.setItem("quizcfg",JSON.stringify(cfg));}catch(e){}}
@@ -161,8 +161,9 @@ function syncPills(){
     var i=l.querySelector("input"); l.className="pill"+(i.checked?" on":"");
   });
 }
-function onlyBuild(){ return cfg.types.build&&!cfg.types.vowels&&!cfg.types.cons&&!cfg.types.signs&&!cfg.types.xbuild; }
-function dimAns(){ var o=onlyBuild(); $("alangbox").className=o?"dim":""; $("alangnote").hidden=!cfg.types.build; }
+/* true when every picked type stays inside the question language */
+function onlyBuild(){ var t=cfg.types; return (t.build||t.rvow)&&!t.vowels&&!t.cons&&!t.signs&&!t.xbuild&&!t.xrvow; }
+function dimAns(){ var o=onlyBuild(); $("alangbox").className=o?"dim":""; $("alangnote").hidden=!(cfg.types.build||cfg.types.rvow); }
 function drawSetup(){
   makePills($("qlang"),"radio","qlang",NAMES.map(function(n){return [n,n]}),function(v){return cfg.q===v},function(v){
     cfg.q=v; NAMES.forEach(function(n){ if(n!==v&&cfg.ans[n]===undefined) cfg.ans[n]=true; });
@@ -250,6 +251,28 @@ function makeXBuild(tg){
     tsyl:tc?tc.c+t.signs[ts]:"",tans:tc?tc.l+SND[ts]:SND[ts],
     snd:c.l+" + "+SND[slot],ans:c.l+SND[slot],tgt:tgt,code:t.code,qcode:src.code,opts:opts,correct:DOT+t.signs[ts]};
 }
+/* signed letter (e.g. की) -> pick its vowel; cross=true picks the vowel in another language */
+function makeRev(cross,tg){
+  if(cross&&!tg.length) return null;
+  var src=S[cfg.q], tgt=cross?pick(tg):cfg.q, t=S[tgt], c=pick(src.cons), slot=pick(keys(src.signs));
+  var ts=cross?tslot(tgt,slot):slot;
+  if(src.vowels[slot]===undefined||t.vowels[ts]===undefined) return null;
+  var want=hi(cfg.q,slot), near=[], rest=[], seen={}, pr=PAIR[ts]||[];
+  seen[ts]=1;
+  if(cross) keys(t.vowels).forEach(function(d){ if(hi(tgt,d)===want) seen[d]=1; });
+  pr.forEach(function(d){ if(t.vowels[d]!==undefined&&!seen[d]){seen[d]=1; near.push(d);} });
+  keys(t.vowels).forEach(function(d){ if(!seen[d]){seen[d]=1; rest.push(d);} });
+  shuffle(near); shuffle(rest);
+  var k=Math.min(near.length,1+rnd(2));
+  var dis=near.slice(0,k).concat(rest,near.slice(k));
+  if(dis.length<cfg.n-1) return null;
+  var opts=[{t:t.vowels[ts],ok:true}];
+  dis.slice(0,cfg.n-1).forEach(function(d){opts.push({t:t.vowels[d],ok:false});});
+  shuffle(opts);
+  return {rev:true,x:cross,q:c.c+src.signs[slot],cons:c.c,vow:src.vowels[slot],
+    snd:c.l+SND[slot],ans:c.l+SND[slot],tv:t.vowels[ts],tans:SND[ts],
+    tgt:tgt,code:t.code,qcode:src.code,opts:opts,correct:t.vowels[ts]};
+}
 function makeQuestion(){
   var tg=NAMES.filter(function(n){return n!==cfg.q&&cfg.ans[n]});
   var ty=TYPES.map(function(t){return t[0]}).filter(function(t){return cfg.types[t]});
@@ -258,6 +281,7 @@ function makeQuestion(){
     var type=pick(ty);
     if(type==="build"){ var bq=makeBuild(); if(bq) return bq; continue; }
     if(type==="xbuild"){ var xq=makeXBuild(tg); if(xq) return xq; continue; }
+    if(type==="rvow"||type==="xrvow"){ var rq=makeRev(type==="xrvow",tg); if(rq) return rq; continue; }
     if(!tg.length) continue;
     var tgt=pick(tg), t=S[tgt], q=null, correct, dis, snd, ans;
     if(type==="vowels"){
@@ -319,6 +343,11 @@ function nextQ(){
     g.className="qglyph combo";
     var pl=document.createElement("span"); pl.className="plus"; pl.textContent="+";
     g.appendChild(document.createTextNode(cur.cons)); g.appendChild(pl); g.appendChild(document.createTextNode(cur.vow));
+  } else if(cur.rev){
+    $("ask").appendChild(document.createTextNode("Which "));
+    $("ask").appendChild(b);
+    $("ask").appendChild(document.createTextNode(" vowel is in this letter?"));
+    g.className="qglyph"; g.textContent=cur.q;
   } else {
     $("ask").appendChild(document.createTextNode("Find this letter in "));
     $("ask").appendChild(b);
@@ -345,9 +374,10 @@ function answer(i){
     else if(j===i) b.className=base+"bad";
   });
   var expl=cur.build?(cur.cons+" + "+cur.vow+" = "+cur.syl+" ("+cur.ans+")"):(cur.correct+" = "+cur.ans);
-  if(cur.x) expl+=cur.tsyl?(". In "+cur.tgt+": "+cur.tsyl+" ("+cur.tans+")"):(". In "+cur.tgt+" this sign is "+cur.correct+" ("+cur.tans+")");
+  if(cur.rev) expl=cur.q+" = "+cur.cons+" + "+cur.vow+" ("+cur.ans+")"+(cur.x?(". In "+cur.tgt+": "+cur.tv+" ("+cur.tans+")"):"");
+  else if(cur.x) expl+=cur.tsyl?(". In "+cur.tgt+": "+cur.tsyl+" ("+cur.tans+")"):(". In "+cur.tgt+" this sign is "+cur.correct+" ("+cur.tans+")");
   if(o.ok){ score++; $("fb").textContent="\u2713 Correct! "+expl; $("fb").className="fb good"; }
-  else { $("fb").textContent="\u2717 Not quite. The sign is "+cur.correct+": "+expl; $("fb").className="fb bad"; }
+  else { $("fb").textContent="\u2717 Not quite. "+(cur.rev?"The vowel is ":"The sign is ")+cur.correct+": "+expl; $("fb").className="fb bad"; }
   $("score").textContent="Score: "+score;
   $("barfill").style.width=(qn/cfg.len*100)+"%";
   $("next").textContent=qn>=cfg.len?"See results":"Next";
