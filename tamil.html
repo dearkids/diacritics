@@ -33,7 +33,7 @@ body{
   display:flex; justify-content:center;
   padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
 }
-main{width:100%; max-width:460px}
+main{width:100%; max-width:460px; min-width:0}
 h1{font-size:20px; font-weight:500; margin:4px 0 14px}
 .bar{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px}
 .count{font-size:14px; color:var(--ink2)}
@@ -53,9 +53,9 @@ h1{font-size:20px; font-weight:500; margin:4px 0 14px}
 .nav a{color:var(--accent); text-decoration:none; font-weight:500}
 .nav a:hover{text-decoration:underline}
 .step{font-size:14px; color:var(--ink2); margin:0 0 12px}
-.grid{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; width:100%}
+.grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; width:100%}
 .g{border:1px solid var(--line); border-radius:8px; padding:4px 2px}
-.gs{font-size:26px; line-height:1.5}
+.gs{font-size:clamp(19px,6vw,26px); line-height:1.5; white-space:nowrap}
 .gl{font-size:11px; color:var(--accent); font-weight:500; letter-spacing:1px}
 .lhead{font-size:14px; color:var(--ink2); margin-bottom:6px}
 .letters{display:flex; gap:8px; align-items:center; margin-bottom:12px; overflow-x:auto; padding-bottom:8px; scrollbar-width:thin}
@@ -66,7 +66,7 @@ h1{font-size:20px; font-weight:500; margin:4px 0 14px}
 .chip[aria-pressed="true"]{background:var(--accent-bg); border-color:var(--accent); color:var(--accent)}
 .card{
   width:100%; min-height:480px; background:var(--card); border:1px solid var(--line); border-radius:16px;
-  padding:20px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:16px 12px; display:flex; flex-direction:column; align-items:center; justify-content:center;
   text-align:center; cursor:pointer; font:inherit; color:inherit; touch-action:pan-y;
 }
 .matra{font-size:clamp(96px,32vw,140px); line-height:1.5; color:var(--accent); font-weight:500}
@@ -82,9 +82,11 @@ h1{font-size:20px; font-weight:500; margin:4px 0 14px}
 .rt{font-size:19px}
 .rn{font-size:12px; color:var(--ink2)}
 .hint{font-size:13px; color:var(--ink2); margin-top:14px}
-.back{display:none; flex-direction:column; align-items:center; gap:10px}
-.card.flipped .front{display:none}
-.card.flipped .back{display:flex}
+.card{display:grid; place-items:center}
+.front,.back{grid-area:1/1; width:100%; display:flex; flex-direction:column; align-items:center}
+.back{gap:10px; visibility:hidden}
+.card.flipped .front{visibility:hidden}
+.card.flipped .back{visibility:visible}
 .name{font-size:30px; font-weight:500}
 .example{font-size:64px; line-height:1.4}
 .exsound{font-size:26px; font-weight:700; letter-spacing:4px; color:var(--accent)}
@@ -102,20 +104,46 @@ h1{font-size:20px; font-weight:500; margin:4px 0 14px}
 :focus-visible{outline:3px solid var(--accent); outline-offset:2px}
 .foot{font-size:13px; color:var(--ink2); text-align:center; margin-top:14px}
 @media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+.modes{grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px}
+.mode.tile{height:auto; min-height:100px; font-size:inherit; border-width:3px; border-radius:18px}
+.mode.tile .em{font-size:34px} .mode.tile .tx{font-size:12px; white-space:nowrap}
+.mode.tile[aria-pressed="true"]{background:var(--accent-bg); color:var(--ink)}
+.nav{gap:10px; margin:0 0 10px; flex-wrap:wrap; align-items:center}
+.nav a.ibtn{color:var(--ink); font-weight:400}
+.nav a.ibtn:hover{text-decoration:none; border-color:var(--accent)}
+.btn{height:auto; min-height:60px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; font-size:13px; line-height:1.2}
+.btn .em{font-size:28px; line-height:1.2}
+.btn.wide{flex-direction:row; gap:8px; font-size:15px}
+.mp{min-height:48px; font-size:15px; border-width:2px}
+.mp .em{font-size:24px}
+.mp:not(.on) .em{filter:grayscale(1); opacity:.5}
+/* candy buttons, pinned to the bottom so they never move */
+.controls{grid-template-columns:repeat(4,1fr); gap:8px; position:fixed; left:0; right:0; bottom:0; z-index:5; margin:0 auto; max-width:492px; background:var(--bg); padding:8px 16px max(8px,env(safe-area-inset-bottom)); box-shadow:0 -6px 14px rgba(0,0,0,.06)}
+main{padding-bottom:80px}
+.btn.wide{grid-column:auto; flex-direction:column; gap:0; font-size:13px}
+.cbtn{border:none; color:#fff; border-radius:16px; min-height:54px; font-weight:600; font-size:12px; letter-spacing:.3px; box-shadow:0 4px 0 var(--sh),0 5px 10px rgba(0,0,0,.16); transition:transform .08s,box-shadow .08s; text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.cbtn:active{transform:translateY(3px); box-shadow:0 1px 0 var(--sh)}
+.cbtn svg{width:24px; height:24px; filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+#prev{background:linear-gradient(160deg,#ffbe5c,#ff7a3d); --sh:#c4561d}
+#next{background:linear-gradient(160deg,#6ee08a,#1fa35a); --sh:#15703d}
+#flip{background:linear-gradient(160deg,#a08cff,#5b45e0); --sh:#3a29a3}
+#shuffle{background:linear-gradient(160deg,#ff8dbd,#e0457f); --sh:#a32a5a}
+@media (prefers-reduced-motion:reduce){.cbtn:active{transform:none}}
 </style>
+<link rel="stylesheet" href="kids.css">
 </head>
 <body>
 <script>
 window.onerror=function(m,u,l,c){var d=document.createElement("div");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff3f3;color:#a00;border:1px solid #a00;border-radius:8px;padding:8px;font:13px system-ui";d.textContent="Error: "+m+" (line "+l+") - please send me this message";document.body.appendChild(d);};
 </script>
 <main>
-  <nav class="nav"><a href="index.html">Home</a><a href="quiz.html?q=Tamil">Take the quiz</a></nav>
+  <nav class="nav"><a class="ibtn" href="index.html"><span class="em">🏠</span>Home</a><a class="ibtn" href="quiz.html?q=Tamil"><span class="em">🎯</span>Quiz game</a><span class="em" style="font-size:30px;margin-left:auto" aria-hidden="true">🐘</span></nav>
   <h1>Tamil vowel signs (உயிர்மெய் குறியீடுகள்)</h1>
   <div class="modes" role="group" aria-label="Learning step">
-    <button class="mode" data-m="vowels" type="button">1 · Vowels</button>
-    <button class="mode" data-m="cons" type="button">2 · Consonants</button>
-    <button class="mode" data-m="signs" type="button">3 · Vowel signs</button>
-    <button class="mode mix" data-m="mix" type="button">🎲 Random test: mix of all three</button>
+    <button class="mode tile" data-m="vowels" type="button"><span class="em">🐣</span><span class="sm">அ</span><span class="tx">Vowels</span></button>
+    <button class="mode tile" data-m="cons" type="button"><span class="em">🧱</span><span class="sm">க</span><span class="tx">Consonants</span></button>
+    <button class="mode tile" data-m="signs" type="button"><span class="em">🧩</span><span class="sm">கி</span><span class="tx">Signs</span></button>
+    <button class="mode tile" data-m="mix" type="button"><span class="em">🎲</span><span class="sm">?</span><span class="tx">Mix test</span></button>
   </div>
   <p class="step" id="step"></p>
   <div class="mixopts" id="mixopts" role="group" aria-label="Parts to include in the random test"></div>
@@ -146,12 +174,12 @@ window.onerror=function(m,u,l,c){var d=document.createElement("div");d.style.css
     </div>
   </button>
   <div class="controls">
-    <button class="btn" id="prev">Previous</button>
-    <button class="btn main" id="flip">Flip</button>
-    <button class="btn" id="next">Next</button>
-    <button class="btn wide" id="shuffle">Shuffle cards</button>
+    <button class="btn cbtn" id="prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
+    <button class="btn cbtn" id="flip" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 3.5V9h-5.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Flip</button>
+    <button class="btn cbtn" id="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Next</button>
+    <button class="btn cbtn wide" id="shuffle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l10 10h4M3 17h4L17 7h4M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Shuffle</button>
   </div>
-  <p class="foot">Short = குறில் (1 beat). Long = நெடில் (2 beats). ≈ means nearest matching letter. Keyboard: arrows to move, space to flip. Version 6.</p>
+  <p class="foot">Short = குறில் (1 beat). Long = நெடில் (2 beats). ≈ means nearest matching letter. Keyboard: arrows to move, space to flip. Version 8.</p>
 </main>
 <script>
 var DATA=[
@@ -504,11 +532,12 @@ $("card").addEventListener("touchend",function(e){
 });
 (function(){
   var box=$("mixopts");
-  [["vowels","Vowels"],["cons","Consonants"],["signs","Vowel signs"]].forEach(function(t){
+  [["vowels","Vowels","🐣"],["cons","Consonants","🧱"],["signs","Vowel signs","🧩"]].forEach(function(t){
     var lab=document.createElement("label"); lab.className="mp on";
     var inp=document.createElement("input"); inp.type="checkbox"; inp.checked=true;
+    var ic=document.createElement("span"); ic.className="em"; ic.textContent=t[2];
     var sp=document.createElement("span"); sp.textContent=t[1];
-    lab.appendChild(inp); lab.appendChild(sp);
+    lab.appendChild(inp); lab.appendChild(ic); lab.appendChild(sp);
     inp.onchange=function(){
       var n=(mixSel.vowels?1:0)+(mixSel.cons?1:0)+(mixSel.signs?1:0);
       if(!inp.checked&&n<=1){ inp.checked=true; return; }

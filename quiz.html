@@ -63,7 +63,7 @@ fieldset.dim{opacity:.5}
 .opt.good{border-color:var(--good); background:var(--good-bg); color:var(--good)}
 .opt.bad{border-color:var(--bad); background:var(--bad-bg); color:var(--bad)}
 .opt:disabled{cursor:default}
-.fb{font-size:18px; min-height:54px; text-align:center; margin-bottom:10px}
+.fb{font-size:17px; min-height:150px; text-align:center; margin-bottom:8px}
 .fb.good{color:var(--good)} .fb.bad{color:var(--bad)}
 .big{font-size:56px; text-align:center; margin:8px 0; color:var(--accent); font-weight:500}
 .stars{font-size:34px; text-align:center; letter-spacing:6px; margin-bottom:6px}
@@ -72,29 +72,82 @@ fieldset.dim{opacity:.5}
 .foot{font-size:13px; color:var(--ink2); text-align:center; margin-top:14px}
 [hidden]{display:none !important}
 :focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.tiles .tile{min-height:100px}
+#types.tiles{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+legend .em{font-size:20px}
+.btn .em{font-size:22px; margin-right:6px}
+.top button{min-height:44px; font-size:15px}
+.ask{font-size:17px}
+.ask .tp{display:block; font-size:40px; line-height:1.2; margin-bottom:2px}
+.cheer{display:block; font-size:46px; line-height:1.2}
+.stars .bigpic{display:block; font-size:72px; letter-spacing:0; line-height:1.2}
+.qnav{display:flex; align-items:center; gap:10px; margin:0 0 6px}
+.qnav h1{margin:0; flex:1; font-size:20px}
+.mini{display:flex; flex-direction:column; align-items:center; gap:5px; width:100%; padding:4px 0 2px}
+.mini .mq{font-size:24px; line-height:1.35; color:var(--accent); font-weight:500; white-space:nowrap}
+.mini .mq i{font-style:normal; color:var(--ink2); font-size:18px; padding:0 2px}
+.mini .mo{display:flex; gap:4px; justify-content:center}
+.mini .mo span{min-width:28px; height:30px; padding:0 3px; border:2px solid var(--line); border-radius:8px; font-size:16px; line-height:26px; background:var(--card); color:var(--ink)}
+.mini .mo span.ok{border-color:var(--good); background:var(--good-bg); color:var(--good)}
+.tile.off-pic .mini{filter:grayscale(1); opacity:.45}
+#types .tile{min-height:122px}
+/* play screen sized to fit one phone screen; Next pinned at the bottom */
+#play .top{margin-bottom:6px}
+#play .bar{margin-bottom:8px}
+.qcard{padding:10px 12px 8px; margin-bottom:10px}
+.ask{font-size:16px; line-height:1.35}
+.ask .tp{display:inline-block; font-size:26px; line-height:1; vertical-align:-4px; margin:0 6px 0 0}
+.qglyph{font-size:clamp(64px,21vw,96px); line-height:1.4}
+.qglyph.combo{font-size:clamp(48px,14vw,72px)}
+.qhint{font-size:22px; min-height:28px}
+.opts{gap:8px; margin-bottom:8px}
+.opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{font-size:38px; min-height:70px; line-height:1.4}
+.opt.sign{font-size:40px}
+.opts.c3 .opt{font-size:32px}
+.fb{font-size:15px; min-height:104px; margin-bottom:0}
+.cheer{font-size:36px}
+#next{position:fixed; left:0; right:0; bottom:0; z-index:5; margin:0 auto; width:auto; max-width:512px; border-radius:0; border:none; background:var(--bg); padding:8px 16px max(8px,env(safe-area-inset-bottom)); box-shadow:0 -6px 14px rgba(0,0,0,.06); min-height:0}
+#next .in{display:flex; align-items:center; justify-content:center; min-height:52px; border-radius:14px; background:var(--accent); color:var(--card); font-weight:500; font-size:17px}
+#play{padding-bottom:76px}
+#back{display:inline-flex; align-items:center; gap:6px; min-height:46px; padding:0 14px 0 10px; border:2px solid var(--line); border-radius:23px; font-size:15px; white-space:nowrap}
+#back .em{font-size:28px; line-height:1}
+#prog,#score{white-space:nowrap}
+@media (max-height:700px){
+  #play .top{font-size:14px; margin-bottom:4px} .top button{min-height:38px}
+  .qcard{padding:6px 10px 4px; margin-bottom:8px}
+  .ask .tp{font-size:22px}
+  .qglyph{font-size:clamp(54px,16vw,76px); line-height:1.3}
+  .qglyph.combo{font-size:clamp(42px,12vw,58px)}
+  .qhint{font-size:19px; min-height:24px}
+  .opt{min-height:58px; font-size:32px; line-height:1.3} .opt.sign{font-size:34px} .opts.c3 .opt{font-size:28px}
+  .cheer{font-size:28px} .fb{font-size:14px; line-height:1.35; min-height:100px}
+}
 </style>
+<link rel="stylesheet" href="kids.css">
 </head>
 <body>
 <script>
 window.onerror=function(m,u,l){var d=document.createElement("div");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff3f3;color:#a00;border:1px solid #a00;border-radius:8px;padding:8px;font:13px system-ui";d.textContent="Error: "+m+" (line "+l+") - please send me this message";document.body.appendChild(d);};
 </script>
 <main>
-  <h1>Letter match quiz</h1>
+  <nav class="qnav"><a class="ibtn" href="index.html"><span class="em">🏠</span>Home</a><h1>🎯 Letter quiz</h1></nav>
 
   <section id="setup">
-    <p class="sub">Choose your settings, then press Start. You see a letter and pick the matching one in another language, or see a consonant + vowel and pick the vowel sign that joins them.</p>
-    <fieldset><legend>Question language (the letter you see)</legend><div class="pills" id="qlang"></div></fieldset>
-    <fieldset id="alangbox"><legend>Find it in (pick one or more)</legend><div class="pills" id="alang"></div><p class="note" id="alangnote" hidden>Not needed for "Pick the vowel sign (consonant + vowel)" and "Find the vowel (from a signed letter)": those stay in the question language.</p></fieldset>
-    <fieldset><legend>Number of choices</legend><div class="pills" id="nch"></div></fieldset>
-    <fieldset><legend>What to ask (pick one or more)</legend><div class="pills" id="types"></div></fieldset>
-    <fieldset><legend>Questions in one round</legend><div class="pills" id="len"></div></fieldset>
-    <fieldset><legend>Help</legend><div class="pills" id="hint"></div></fieldset>
+    <p class="sub">Tap the pictures to choose, then press ▶️ Start.</p>
+    <fieldset><legend><span class="em">👀</span> Letter you see</legend><div class="pills" id="qlang"></div></fieldset>
+    <fieldset id="alangbox"><legend><span class="em">🔎</span> Find it in (one or more)</legend><div class="pills" id="alang"></div><p class="note" id="alangnote" hidden>🪄 and 🔍 games only use the letter you see, so they skip this.</p></fieldset>
+    <fieldset><legend><span class="em">🍎</span> How many choices</legend><div class="pills" id="nch"></div></fieldset>
+    <fieldset><legend><span class="em">🎮</span> Games (one or more)</legend><div class="pills" id="types"></div></fieldset>
+    <fieldset><legend><span class="em">⏱️</span> How many questions</legend><div class="pills" id="len"></div></fieldset>
+    <fieldset><legend><span class="em">💡</span> Help</legend><div class="pills" id="hint"></div></fieldset>
     <div class="msg" id="smsg" role="alert"></div>
-    <button class="btn main" id="start" type="button">Start quiz</button>
+    <button class="btn main" id="start" type="button"><span class="em">▶️</span>Start</button>
   </section>
 
   <section id="play" hidden>
-    <div class="top"><span id="prog"></span><span id="score"></span><button id="back" type="button">Settings</button></div>
+    <div class="top"><span id="prog"></span><span id="score"></span><button id="back" type="button"><span class="em" aria-hidden="true">⚙️</span>Settings</button></div>
     <div class="bar"><div id="barfill"></div></div>
     <div class="qcard">
       <div class="ask" id="ask"></div>
@@ -103,7 +156,7 @@ window.onerror=function(m,u,l){var d=document.createElement("div");d.style.cssTe
     </div>
     <div class="opts" id="opts"></div>
     <div class="fb" id="fb" aria-live="polite"></div>
-    <button class="btn main" id="next" type="button" hidden>Next</button>
+    <button class="btn main" id="next" type="button" style="visibility:hidden"><span class="in">Next</span></button>
   </section>
 
   <section id="result" hidden>
@@ -111,11 +164,11 @@ window.onerror=function(m,u,l){var d=document.createElement("div");d.style.cssTe
     <div class="big" id="rscore"></div>
     <p class="sub center" id="rmsg"></p>
     <div class="gap">
-      <button class="btn main" id="again" type="button">Play again</button>
-      <button class="btn" id="tosettings" type="button">Change settings</button>
+      <button class="btn main" id="again" type="button"><span class="em">🔁</span>Play again</button>
+      <button class="btn" id="tosettings" type="button"><span class="em">⚙️</span>Change settings</button>
     </div>
   </section>
-  <p class="foot"><a href="index.html" style="color:inherit">All languages</a> &middot; Quiz version 4. Keys: 1 to 5 to answer, Enter for next.</p>
+  <p class="foot"><a href="index.html" style="color:inherit">🏠 Home</a> &middot; Quiz version 6. Keys: 1 to 5 to answer, Enter for next.</p>
 </main>
 <script>
 var S={"Hindi": {"code": "hi", "cons": [{"c": "क", "l": "K", "key": "K"}, {"c": "ख", "l": "KH", "key": "KH"}, {"c": "ग", "l": "G", "key": "G"}, {"c": "घ", "l": "GH", "key": "GH"}, {"c": "ङ", "l": "NG", "key": "NG"}, {"c": "च", "l": "CH", "key": "CH"}, {"c": "छ", "l": "CHH", "key": "CHH"}, {"c": "ज", "l": "J", "key": "J"}, {"c": "झ", "l": "JH", "key": "JH"}, {"c": "ञ", "l": "NY", "key": "NY"}, {"c": "ट", "l": "TT", "key": "TT"}, {"c": "ठ", "l": "TTH", "key": "TTH"}, {"c": "ड", "l": "DD", "key": "DD"}, {"c": "ढ", "l": "DDH", "key": "DDH"}, {"c": "ण", "l": "NN", "key": "NN"}, {"c": "त", "l": "T", "key": "T"}, {"c": "थ", "l": "TH", "key": "TH"}, {"c": "द", "l": "D", "key": "D"}, {"c": "ध", "l": "DH", "key": "DH"}, {"c": "न", "l": "N", "key": "N"}, {"c": "प", "l": "P", "key": "P"}, {"c": "फ", "l": "PH", "key": "PH"}, {"c": "ब", "l": "B", "key": "B"}, {"c": "भ", "l": "BH", "key": "BH"}, {"c": "म", "l": "M", "key": "M"}, {"c": "य", "l": "Y", "key": "Y"}, {"c": "र", "l": "R", "key": "R"}, {"c": "ल", "l": "L", "key": "L"}, {"c": "व", "l": "V", "key": "V"}, {"c": "श", "l": "SH", "key": "SH"}, {"c": "ष", "l": "SHH", "key": "SHH"}, {"c": "स", "l": "S", "key": "S"}, {"c": "ह", "l": "H", "key": "H"}, {"c": "क्ष", "l": "KSH", "key": "KSH"}, {"c": "त्र", "l": "TR", "key": "TR"}, {"c": "ज्ञ", "l": "GY", "key": "GY"}], "signs": {"aa": "ा", "i": "ि", "ee": "ी", "u": "ु", "oo": "ू", "ri": "ृ", "ae": "े", "ai": "ै", "oh": "ो", "au": "ौ", "am": "ं", "ah": "ः"}, "vowels": {"inh": "अ", "aa": "आ", "i": "इ", "ee": "ई", "u": "उ", "oo": "ऊ", "ri": "ऋ", "ae": "ए", "ai": "ऐ", "oh": "ओ", "au": "औ", "am": "अं", "ah": "अः"}, "vir": "्"}, "Tamil": {"code": "ta", "cons": [{"c": "க", "l": "K", "key": "K"}, {"c": "ங", "l": "NG", "key": "NG"}, {"c": "ச", "l": "CH", "key": "CH"}, {"c": "ஞ", "l": "NY", "key": "NY"}, {"c": "ட", "l": "T", "key": "TT"}, {"c": "ண", "l": "NN", "key": "NN"}, {"c": "த", "l": "TH", "key": "T"}, {"c": "ந", "l": "NH", "key": "N"}, {"c": "ப", "l": "P", "key": "P"}, {"c": "ம", "l": "M", "key": "M"}, {"c": "ய", "l": "Y", "key": "Y"}, {"c": "ர", "l": "R", "key": "R"}, {"c": "ல", "l": "L", "key": "L"}, {"c": "வ", "l": "V", "key": "V"}, {"c": "ழ", "l": "ZH", "key": "ZH"}, {"c": "ள", "l": "LL", "key": "LL"}, {"c": "ற", "l": "RR", "key": "RR"}, {"c": "ன", "l": "N", "key": "N2"}], "signs": {"aa": "ா", "i": "ி", "ee": "ீ", "u": "ு", "oo": "ூ", "e": "ெ", "ae": "ே", "ai": "ை", "o": "ொ", "oh": "ோ", "au": "ௌ"}, "vowels": {"inh": "அ", "aa": "ஆ", "i": "இ", "ee": "ஈ", "u": "உ", "oo": "ஊ", "e": "எ", "ae": "ஏ", "ai": "ஐ", "o": "ஒ", "oh": "ஓ", "au": "ஔ"}, "vir": "்"}, "Telugu": {"code": "te", "cons": [{"c": "క", "l": "K", "key": "K"}, {"c": "ఖ", "l": "KH", "key": "KH"}, {"c": "గ", "l": "G", "key": "G"}, {"c": "ఘ", "l": "GH", "key": "GH"}, {"c": "ఙ", "l": "NG", "key": "NG"}, {"c": "చ", "l": "CH", "key": "CH"}, {"c": "ఛ", "l": "CHH", "key": "CHH"}, {"c": "జ", "l": "J", "key": "J"}, {"c": "ఝ", "l": "JH", "key": "JH"}, {"c": "ఞ", "l": "NY", "key": "NY"}, {"c": "ట", "l": "TT", "key": "TT"}, {"c": "ఠ", "l": "TTH", "key": "TTH"}, {"c": "డ", "l": "DD", "key": "DD"}, {"c": "ఢ", "l": "DDH", "key": "DDH"}, {"c": "ణ", "l": "NN", "key": "NN"}, {"c": "త", "l": "T", "key": "T"}, {"c": "థ", "l": "TH", "key": "TH"}, {"c": "ద", "l": "D", "key": "D"}, {"c": "ధ", "l": "DH", "key": "DH"}, {"c": "న", "l": "N", "key": "N"}, {"c": "ప", "l": "P", "key": "P"}, {"c": "ఫ", "l": "PH", "key": "PH"}, {"c": "బ", "l": "B", "key": "B"}, {"c": "భ", "l": "BH", "key": "BH"}, {"c": "మ", "l": "M", "key": "M"}, {"c": "య", "l": "Y", "key": "Y"}, {"c": "ర", "l": "R", "key": "R"}, {"c": "ల", "l": "L", "key": "L"}, {"c": "వ", "l": "V", "key": "V"}, {"c": "శ", "l": "SH", "key": "SH"}, {"c": "ష", "l": "SHH", "key": "SHH"}, {"c": "స", "l": "S", "key": "S"}, {"c": "హ", "l": "H", "key": "H"}, {"c": "ళ", "l": "LL", "key": "LL"}, {"c": "క్ష", "l": "KSH", "key": "KSH"}, {"c": "ఱ", "l": "RR", "key": "RR"}], "signs": {"aa": "ా", "i": "ి", "ee": "ీ", "u": "ు", "oo": "ూ", "ri": "ృ", "e": "ె", "ae": "ే", "ai": "ై", "o": "ొ", "oh": "ో", "au": "ౌ", "am": "ం", "ah": "ః"}, "vowels": {"inh": "అ", "aa": "ఆ", "i": "ఇ", "ee": "ఈ", "u": "ఉ", "oo": "ఊ", "ri": "ఋ", "e": "ఎ", "ae": "ఏ", "ai": "ఐ", "o": "ఒ", "oh": "ఓ", "au": "ఔ", "am": "అం", "ah": "అః"}, "vir": "్"}, "Kannada": {"code": "kn", "cons": [{"c": "ಕ", "l": "K", "key": "K"}, {"c": "ಖ", "l": "KH", "key": "KH"}, {"c": "ಗ", "l": "G", "key": "G"}, {"c": "ಘ", "l": "GH", "key": "GH"}, {"c": "ಙ", "l": "NG", "key": "NG"}, {"c": "ಚ", "l": "CH", "key": "CH"}, {"c": "ಛ", "l": "CHH", "key": "CHH"}, {"c": "ಜ", "l": "J", "key": "J"}, {"c": "ಝ", "l": "JH", "key": "JH"}, {"c": "ಞ", "l": "NY", "key": "NY"}, {"c": "ಟ", "l": "TT", "key": "TT"}, {"c": "ಠ", "l": "TTH", "key": "TTH"}, {"c": "ಡ", "l": "DD", "key": "DD"}, {"c": "ಢ", "l": "DDH", "key": "DDH"}, {"c": "ಣ", "l": "NN", "key": "NN"}, {"c": "ತ", "l": "T", "key": "T"}, {"c": "ಥ", "l": "TH", "key": "TH"}, {"c": "ದ", "l": "D", "key": "D"}, {"c": "ಧ", "l": "DH", "key": "DH"}, {"c": "ನ", "l": "N", "key": "N"}, {"c": "ಪ", "l": "P", "key": "P"}, {"c": "ಫ", "l": "PH", "key": "PH"}, {"c": "ಬ", "l": "B", "key": "B"}, {"c": "ಭ", "l": "BH", "key": "BH"}, {"c": "ಮ", "l": "M", "key": "M"}, {"c": "ಯ", "l": "Y", "key": "Y"}, {"c": "ರ", "l": "R", "key": "R"}, {"c": "ಲ", "l": "L", "key": "L"}, {"c": "ವ", "l": "V", "key": "V"}, {"c": "ಶ", "l": "SH", "key": "SH"}, {"c": "ಷ", "l": "SHH", "key": "SHH"}, {"c": "ಸ", "l": "S", "key": "S"}, {"c": "ಹ", "l": "H", "key": "H"}, {"c": "ಳ", "l": "LL", "key": "LL"}], "signs": {"aa": "ಾ", "i": "ಿ", "ee": "ೀ", "u": "ು", "oo": "ೂ", "ri": "ೃ", "e": "ೆ", "ae": "ೇ", "ai": "ೈ", "o": "ೊ", "oh": "ೋ", "au": "ೌ", "am": "ಂ", "ah": "ಃ"}, "vowels": {"inh": "ಅ", "aa": "ಆ", "i": "ಇ", "ee": "ಈ", "u": "ಉ", "oo": "ಊ", "ri": "ಋ", "e": "ಎ", "ae": "ಏ", "ai": "ಐ", "o": "ಒ", "oh": "ಓ", "au": "ಔ", "am": "ಅಂ", "ah": "ಅಃ"}, "vir": "್"}, "Malayalam": {"code": "ml", "cons": [{"c": "ക", "l": "K", "key": "K"}, {"c": "ഖ", "l": "KH", "key": "KH"}, {"c": "ഗ", "l": "G", "key": "G"}, {"c": "ഘ", "l": "GH", "key": "GH"}, {"c": "ങ", "l": "NG", "key": "NG"}, {"c": "ച", "l": "CH", "key": "CH"}, {"c": "ഛ", "l": "CHH", "key": "CHH"}, {"c": "ജ", "l": "J", "key": "J"}, {"c": "ഝ", "l": "JH", "key": "JH"}, {"c": "ഞ", "l": "NY", "key": "NY"}, {"c": "ട", "l": "TT", "key": "TT"}, {"c": "ഠ", "l": "TTH", "key": "TTH"}, {"c": "ഡ", "l": "DD", "key": "DD"}, {"c": "ഢ", "l": "DDH", "key": "DDH"}, {"c": "ണ", "l": "NN", "key": "NN"}, {"c": "ത", "l": "T", "key": "T"}, {"c": "ഥ", "l": "TH", "key": "TH"}, {"c": "ദ", "l": "D", "key": "D"}, {"c": "ധ", "l": "DH", "key": "DH"}, {"c": "ന", "l": "N", "key": "N"}, {"c": "പ", "l": "P", "key": "P"}, {"c": "ഫ", "l": "PH", "key": "PH"}, {"c": "ബ", "l": "B", "key": "B"}, {"c": "ഭ", "l": "BH", "key": "BH"}, {"c": "മ", "l": "M", "key": "M"}, {"c": "യ", "l": "Y", "key": "Y"}, {"c": "ര", "l": "R", "key": "R"}, {"c": "ല", "l": "L", "key": "L"}, {"c": "വ", "l": "V", "key": "V"}, {"c": "ശ", "l": "SH", "key": "SH"}, {"c": "ഷ", "l": "SHH", "key": "SHH"}, {"c": "സ", "l": "S", "key": "S"}, {"c": "ഹ", "l": "H", "key": "H"}, {"c": "ള", "l": "LL", "key": "LL"}, {"c": "ഴ", "l": "ZH", "key": "ZH"}, {"c": "റ", "l": "RR", "key": "RR"}], "signs": {"aa": "ാ", "i": "ി", "ee": "ീ", "u": "ു", "oo": "ൂ", "ri": "ൃ", "e": "െ", "ae": "േ", "ai": "ൈ", "o": "ൊ", "oh": "ോ", "au": "ൌ", "am": "ം", "ah": "ഃ"}, "vowels": {"inh": "അ", "aa": "ആ", "i": "ഇ", "ee": "ഈ", "u": "ഉ", "oo": "ഊ", "ri": "ഋ", "e": "എ", "ae": "ഏ", "ai": "ഐ", "o": "ഒ", "oh": "ഓ", "au": "ഔ", "am": "അം", "ah": "അഃ"}, "vir": "്"}};
@@ -142,38 +195,82 @@ function exact(sc,key){ for(var i=0;i<sc.cons.length;i++) if(sc.cons[i].key===ke
 function amb(a,b){ return a===b||FB[a]===b||FB[b]===a; }
 function keys(o){var r=[],k;for(k in o) r.push(k);return r;}
 
-/* ---------- settings screen ---------- */
+/* ---------- settings screen (picture tiles) ---------- */
+var LANG={Hindi:["\ud83e\udd9a","\u0905"],Tamil:["\ud83d\udc18","\u0b85"],Telugu:["\ud83e\udd6d","\u0c05"],Kannada:["\ud83d\udc2f","\u0c85"],Malayalam:["\ud83e\udd65","\u0d05"]};
+var TPIC={vowels:["\ud83d\udc23","Vowels"],cons:["\ud83e\uddf1","Consonants"],signs:["\ud83e\udde9","Letter + sign"],
+  build:["\ud83e\ude84","Find the sign"],xbuild:["\ud83c\udf09","Find the sign, other language"],
+  rvow:["\ud83d\udd0d","Find the vowel"],xrvow:["\ud83d\udd75\ufe0f","Find the vowel, other language"]};
+var APPLE="\ud83c\udf4e";
+function langItems(list){ return list.map(function(n){return [n,n,LANG[n][0],LANG[n][1],null,null,n];}); }
+/* item: [value, label, picture, small text, picture when off, label when off, colour class] */
 function makePills(box,type,name,items,isOn,onPick){
-  box.textContent="";
+  box.textContent=""; box.className="tiles";
   items.forEach(function(it){
-    var lab=document.createElement("label"); lab.className="pill";
+    var lab=document.createElement("label"); lab.className="tile"+(it[6]?" t-"+it[6]:"");
     var inp=document.createElement("input"); inp.type=type; inp.name=name; inp.value=it[0];
     inp.checked=isOn(it[0]);
-    var sp=document.createElement("span"); sp.textContent=it[1];
-    lab.appendChild(inp); lab.appendChild(sp);
-    if(inp.checked) lab.className+=" on";
-    inp.addEventListener("change",function(){ onPick(it[0],inp.checked); });
+    lab.appendChild(inp);
+    if(it[7]){ lab.appendChild(it[7]); }
+    else { var em=document.createElement("span"); em.className="em"+(it[2].length>4?" many":""); em.textContent=it[2]; em.setAttribute("aria-hidden","true"); lab.appendChild(em); }
+    if(it[3]){ var sm=document.createElement("span"); sm.className="sm"; sm.textContent=it[3]; sm.setAttribute("aria-hidden","true"); lab.appendChild(sm); }
+    var tx=document.createElement("span"); tx.className="tx"; tx.textContent=it[1]; lab.appendChild(tx);
+    if(it[4]){ lab.setAttribute("data-on",it[2]); lab.setAttribute("data-off",it[4]); lab.setAttribute("data-ton",it[1]); lab.setAttribute("data-toff",it[5]||it[1]); }
+    inp.addEventListener("change",function(){
+      onPick(it[0],inp.checked);
+      lab.classList.remove("pop"); void lab.offsetWidth; lab.classList.add("pop");
+    });
     box.appendChild(lab);
   });
+  syncPills();
 }
 function syncPills(){
-  Array.prototype.forEach.call(document.querySelectorAll(".pill"),function(l){
-    var i=l.querySelector("input"); l.className="pill"+(i.checked?" on":"");
+  Array.prototype.forEach.call(document.querySelectorAll("#setup .tile"),function(l){
+    var i=l.querySelector("input"), keep=l.className.replace(/\s*\b(on|off-pic)\b/g,"");
+    l.className=keep+(i.checked?" on":"")+(i.type==="checkbox"&&!i.checked&&!l.getAttribute("data-off")?" off-pic":"");
+    if(l.getAttribute("data-off")){
+      l.querySelector(".em").textContent=l.getAttribute(i.checked?"data-on":"data-off");
+      l.querySelector(".tx").textContent=l.getAttribute(i.checked?"data-ton":"data-toff");
+    }
   });
+}
+/* tiny sample question for each game, in the chosen languages */
+function miniFor(type){
+  var src=S[cfg.q], tn=cfg.q;
+  NAMES.forEach(function(n){ if(tn===cfg.q&&n!==cfg.q&&cfg.ans[n]) tn=n; });
+  if(tn===cfg.q) tn=cfg.q==="Tamil"?"Hindi":"Tamil";
+  var t=S[tn], sK=src.cons[0].c, tK=t.cons[0].c, q, o;
+  if(type==="vowels"){ q=[src.vowels.aa]; o=[t.vowels.i,t.vowels.aa,t.vowels.u]; }
+  else if(type==="cons"){ q=[sK]; o=[t.cons[3].c,tK,t.cons[9].c]; }
+  else if(type==="signs"){ q=[sK+src.signs.u]; o=[tK+t.signs.i,tK+t.signs.u,tK+t.signs.aa]; }
+  else if(type==="build"){ q=[sK,src.vowels.aa]; o=[DOT+src.signs.i,DOT+src.signs.aa,DOT+src.signs.u]; t=src; }
+  else if(type==="xbuild"){ q=[sK,src.vowels.aa]; o=[DOT+t.signs.i,DOT+t.signs.aa,DOT+t.signs.u]; }
+  else if(type==="rvow"){ q=[sK+src.signs.u]; o=[src.vowels.aa,src.vowels.u,src.vowels.ee]; t=src; }
+  else { q=[sK+src.signs.u]; o=[t.vowels.aa,t.vowels.u,t.vowels.ee]; }
+  var m=document.createElement("span"); m.className="mini"; m.setAttribute("aria-hidden","true");
+  var mq=document.createElement("span"); mq.className="mq"; mq.lang=src.code;
+  mq.appendChild(document.createTextNode(q[0]));
+  if(q[1]){ var pl=document.createElement("i"); pl.textContent="+"; mq.appendChild(pl); mq.appendChild(document.createTextNode(q[1])); }
+  var mo=document.createElement("span"); mo.className="mo"; mo.lang=t.code;
+  o.forEach(function(x,i){ var c=document.createElement("span"); c.textContent=x; if(i===1) c.className="ok"; mo.appendChild(c); });
+  m.appendChild(mq); m.appendChild(mo); return m;
+}
+function drawTypes(){
+  makePills($("types"),"checkbox","types",TYPES.map(function(t){return [t[0],TPIC[t[0]][0]+" "+TPIC[t[0]][1],TPIC[t[0]][0],null,null,null,null,miniFor(t[0])];}),
+    function(v){return !!cfg.types[v]},function(v,on){cfg.types[v]=on; syncPills(); dimAns();});
 }
 /* true when every picked type stays inside the question language */
 function onlyBuild(){ var t=cfg.types; return (t.build||t.rvow)&&!t.vowels&&!t.cons&&!t.signs&&!t.xbuild&&!t.xrvow; }
 function dimAns(){ var o=onlyBuild(); $("alangbox").className=o?"dim":""; $("alangnote").hidden=!(cfg.types.build||cfg.types.rvow); }
 function drawSetup(){
-  makePills($("qlang"),"radio","qlang",NAMES.map(function(n){return [n,n]}),function(v){return cfg.q===v},function(v){
+  makePills($("qlang"),"radio","qlang",langItems(NAMES),function(v){return cfg.q===v},function(v){
     cfg.q=v; NAMES.forEach(function(n){ if(n!==v&&cfg.ans[n]===undefined) cfg.ans[n]=true; });
     drawSetup();
   });
-  makePills($("alang"),"checkbox","alang",NAMES.filter(function(n){return n!==cfg.q}).map(function(n){return [n,n]}),function(v){return !!cfg.ans[v]},function(v,on){cfg.ans[v]=on; syncPills();});
-  makePills($("nch"),"radio","nch",[[3,"3"],[4,"4"],[5,"5"]],function(v){return cfg.n===+v},function(v){cfg.n=+v; syncPills();});
-  makePills($("types"),"checkbox","types",TYPES,function(v){return !!cfg.types[v]},function(v,on){cfg.types[v]=on; syncPills(); dimAns();});
-  makePills($("len"),"radio","len",[[10,"10"],[20,"20"],[30,"30"]],function(v){return cfg.len===+v},function(v){cfg.len=+v; syncPills();});
-  makePills($("hint"),"checkbox","hint",[["hint","Show the sound under the letter"]],function(){return cfg.hint},function(v,on){cfg.hint=on; syncPills();});
+  makePills($("alang"),"checkbox","alang",langItems(NAMES.filter(function(n){return n!==cfg.q})),function(v){return !!cfg.ans[v]},function(v,on){cfg.ans[v]=on; syncPills(); drawTypes(); dimAns();});
+  makePills($("nch"),"radio","nch",[[3,"3 choices",APPLE+APPLE+APPLE],[4,"4 choices",APPLE+APPLE+APPLE+APPLE],[5,"5 choices",APPLE+APPLE+APPLE+APPLE+APPLE]],function(v){return cfg.n===+v},function(v){cfg.n=+v; syncPills();});
+  drawTypes();
+  makePills($("len"),"radio","len",[[10,"Short","\ud83d\udc22","10"],[20,"Medium","\ud83d\udc07","20"],[30,"Long","\ud83d\ude80","30"]],function(v){return cfg.len===+v},function(v){cfg.len=+v; syncPills();});
+  makePills($("hint"),"checkbox","hint",[["hint","Sound shown","\ud83d\udd0a","abc","\ud83d\udd07","Sound hidden"]],function(){return cfg.hint},function(v,on){cfg.hint=on; syncPills();});
   dimAns();
 }
 
@@ -306,7 +403,7 @@ function makeQuestion(){
     var opts=[{t:correct,ok:true}];
     shuffle(dis).slice(0,cfg.n-1).forEach(function(d){opts.push({t:d,ok:false});});
     shuffle(opts);
-    return {q:q,snd:snd,ans:ans,tgt:tgt,code:t.code,qcode:src.code,opts:opts,correct:correct};
+    return {type:type,q:q,snd:snd,ans:ans,tgt:tgt,code:t.code,qcode:src.code,opts:opts,correct:correct};
   }
   return null;
 }
@@ -330,11 +427,14 @@ function nextQ(){
   cur=makeQuestion();
   if(!cur){ finish(); return; }
   qn++; done=false;
-  $("prog").textContent="Question "+qn+" of "+cfg.len;
-  $("score").textContent="Score: "+score;
+  $("prog").textContent="\ud83d\udcdd "+qn+" / "+cfg.len;
+  $("score").textContent="\u2b50 "+score;
   $("barfill").style.width=((qn-1)/cfg.len*100)+"%";
   $("ask").textContent="";
-  var b=document.createElement("b"); b.textContent=cur.tgt;
+  var b=document.createElement("b"); b.textContent=LANG[cur.tgt][0]+" "+cur.tgt;
+  var tk=cur.rev?(cur.x?"xrvow":"rvow"):(cur.build?(cur.x?"xbuild":"build"):cur.type);
+  var tp=document.createElement("span"); tp.className="tp"; tp.textContent=TPIC[tk][0]; tp.setAttribute("aria-hidden","true");
+  $("ask").appendChild(tp);
   var g=$("qglyph"); g.textContent=""; g.lang=cur.qcode;
   if(cur.build){
     $("ask").appendChild(document.createTextNode("Which "));
@@ -354,7 +454,7 @@ function nextQ(){
     g.className="qglyph"; g.textContent=cur.q;
   }
   $("qhint").textContent=cfg.hint?cur.snd:"";
-  var box=$("opts"); box.textContent="";
+  var box=$("opts"); box.textContent=""; box.className="opts "+(cur.opts.length===4?"c2":"c3");
   cur.opts.forEach(function(o,i){
     var bt=document.createElement("button"); bt.type="button"; bt.className=cur.build?"opt sign":"opt"; bt.textContent=o.t; bt.lang=cur.code;
     bt.setAttribute("aria-label","Choice "+(i+1)+": "+o.t);
@@ -362,7 +462,7 @@ function nextQ(){
     box.appendChild(bt);
   });
   $("fb").textContent=""; $("fb").className="fb";
-  show("next",false);
+  $("next").style.visibility="hidden";
 }
 function answer(i){
   if(done) return; done=true;
@@ -376,12 +476,14 @@ function answer(i){
   var expl=cur.build?(cur.cons+" + "+cur.vow+" = "+cur.syl+" ("+cur.ans+")"):(cur.correct+" = "+cur.ans);
   if(cur.rev) expl=cur.q+" = "+cur.cons+" + "+cur.vow+" ("+cur.ans+")"+(cur.x?(". In "+cur.tgt+": "+cur.tv+" ("+cur.tans+")"):"");
   else if(cur.x) expl+=cur.tsyl?(". In "+cur.tgt+": "+cur.tsyl+" ("+cur.tans+")"):(". In "+cur.tgt+" this sign is "+cur.correct+" ("+cur.tans+")");
-  if(o.ok){ score++; $("fb").textContent="\u2713 Correct! "+expl; $("fb").className="fb good"; }
-  else { $("fb").textContent="\u2717 Not quite. "+(cur.rev?"The vowel is ":"The sign is ")+cur.correct+": "+expl; $("fb").className="fb bad"; }
-  $("score").textContent="Score: "+score;
+  var fb=$("fb"), ch=document.createElement("span"); ch.className="cheer"; ch.setAttribute("aria-hidden","true");
+  fb.textContent="";
+  if(o.ok){ score++; ch.textContent=pick(["\ud83c\udf89","\ud83c\udf1f","\ud83d\udc4f","\ud83e\udd73","\ud83e\udd84","\ud83d\udc4d"]); fb.appendChild(ch); fb.appendChild(document.createTextNode("\u2713 Correct! "+expl)); fb.className="fb good"; }
+  else { ch.textContent=pick(["\ud83d\ude48","\ud83e\udd14","\ud83d\udc22"]); fb.appendChild(ch); fb.appendChild(document.createTextNode("\u2717 Not quite. "+(cur.rev?"The vowel is ":(cur.build?"The sign is ":"The answer is "))+cur.correct+": "+expl)); fb.className="fb bad"; }
+  $("score").textContent="\u2b50 "+score;
   $("barfill").style.width=(qn/cfg.len*100)+"%";
-  $("next").textContent=qn>=cfg.len?"See results":"Next";
-  show("next",true);
+  $("next").firstChild.textContent=qn>=cfg.len?"\ud83c\udfc1 See results":"\u27a1\ufe0f Next";
+  $("next").style.visibility="visible";
   $("next").focus();
 }
 function finish(){
@@ -389,7 +491,9 @@ function finish(){
   var total=qn>=cfg.len?cfg.len:qn, pct=total?score/total:0;
   var st=pct>=0.9?3:(pct>=0.6?2:(pct>=0.3?1:0)), s="";
   for(var i=0;i<3;i++) s+=i<st?"\u2605":"\u2606";
-  $("stars").textContent=s;
+  $("stars").textContent="";
+  var bp=document.createElement("span"); bp.className="bigpic"; bp.textContent=["\ud83d\udcaa","\ud83d\udc4d","\ud83c\udf89","\ud83c\udfc6"][st];
+  $("stars").appendChild(bp); $("stars").appendChild(document.createTextNode(s));
   $("rscore").textContent=score+" / "+total;
   $("rmsg").textContent=pct>=0.9?"Excellent! You really know these letters.":(pct>=0.6?"Good job! A little more practice and you will be perfect.":"Keep practising. Try the flashcards, then play again.");
 }
@@ -401,7 +505,7 @@ $("tosettings").onclick=function(){show("result",false); show("setup",true); dra
 document.addEventListener("keydown",function(e){
   if($("play").hidden) return;
   if(e.key>="1"&&e.key<="5"){ var n=+e.key-1; if(n<cur.opts.length) answer(n); }
-  else if(e.key==="Enter"&&done&&!$("next").hidden&&e.target.tagName!=="BUTTON"){ nextQ(); }
+  else if(e.key==="Enter"&&done&&$("next").style.visibility==="visible"&&e.target.tagName!=="BUTTON"){ nextQ(); }
 });
 drawSetup();
 </script>

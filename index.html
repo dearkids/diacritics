@@ -3,30 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3b3fa8">
 <title>Indian script flashcards</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500&family=Noto+Sans+Tamil:wght@500&family=Noto+Sans+Telugu:wght@500&family=Noto+Sans+Kannada:wght@500&family=Noto+Sans+Malayalam:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f6fb;--card:#fff;--ink:#1d1d2b;--ink2:#5b5b72;--line:#dcdcea;--accent:#3b3fa8}
-@media (prefers-color-scheme:dark){:root{--bg:#14141f;--card:#1f1f2e;--ink:#f0f0fa;--ink2:#a8a8c0;--line:#34344a;--accent:#9ea2ff}}
+:root{--bg:#f6f6fb;--card:#fff;--ink:#1d1d2b;--ink2:#5b5b72;--line:#dcdcea;--accent:#3b3fa8;--accent-bg:#e8e9fa}
+@media (prefers-color-scheme:dark){:root{--bg:#14141f;--card:#1f1f2e;--ink:#f0f0fa;--ink2:#a8a8c0;--line:#34344a;--accent:#9ea2ff;--accent-bg:#2b2c55}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center;padding:24px 16px}
-main{width:100%;max-width:460px}
-h1{font-size:22px;font-weight:500;margin:4px 0 6px}
-p{color:var(--ink2);margin:0 0 18px;font-size:15px}
-a{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-size:18px}
-a:hover,a:focus-visible{border-color:var(--accent);outline:none}
-a span{font-size:26px;color:var(--accent)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam",system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 14px max(20px,env(safe-area-inset-bottom))}
+main{width:100%;max-width:480px}
+h1{font-size:26px;font-weight:500;margin:4px 0 4px;text-align:center}
+.lead{font-size:44px;text-align:center;margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 16px;font-size:14px;text-align:center}
+.tiles.home{grid-template-columns:repeat(2,1fr);gap:14px}
+.home .tile{min-height:170px}
+.home .em{font-size:60px}
+.home .sm{font-size:34px}
+.home .tx{font-size:15px}
+.home .wide{grid-column:1/-1;min-height:120px;flex-direction:row;gap:14px}
 </style>
+<link rel="stylesheet" href="kids.css">
 </head>
 <body>
 <main>
-<h1>Vowel sign flashcards</h1>
-<p>Pick a language. Learn the vowels, then the consonants, then how vowel signs change them. Every card also shows the same letter in the other four languages.</p>
-<a href="hindi.html">Hindi <span>हिन्दी</span></a>
-<a href="tamil.html">Tamil <span>தமிழ்</span></a>
-<a href="telugu.html">Telugu <span>తెలుగు</span></a>
-<a href="kannada.html">Kannada <span>ಕನ್ನಡ</span></a>
-<a href="malayalam.html">Malayalam <span>മലയാളം</span></a>
-<a href="quiz.html">Letter match quiz <span>&#10003;</span></a>
+<div class="lead" aria-hidden="true">🌈</div>
+<h1>Letters fun</h1>
+<p class="sub">Tap a picture to start. Learn vowels, consonants and vowel signs.</p>
+<nav class="tiles home">
+<a class="tile t-Hindi" href="hindi.html"><span class="em">🦚</span><span class="sm" lang="hi">अ</span><span class="tx">Hindi</span></a>
+<a class="tile t-Tamil" href="tamil.html"><span class="em">🐘</span><span class="sm" lang="ta">அ</span><span class="tx">Tamil</span></a>
+<a class="tile t-Telugu" href="telugu.html"><span class="em">🥭</span><span class="sm" lang="te">అ</span><span class="tx">Telugu</span></a>
+<a class="tile t-Kannada" href="kannada.html"><span class="em">🐯</span><span class="sm" lang="kn">ಅ</span><span class="tx">Kannada</span></a>
+<a class="tile t-Malayalam" href="malayalam.html"><span class="em">🥥</span><span class="sm" lang="ml">അ</span><span class="tx">Malayalam</span></a>
+<a class="tile t-Quiz" href="quiz.html"><span class="em">🎯</span><span class="sm">?</span><span class="tx">Quiz game</span></a>
+</nav>
 </main>
 </body>
 </html>
