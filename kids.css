@@ -17,4 +17,7 @@
 .t-Kannada{--tint:rgba(60,160,80,.14)} .t-Malayalam{--tint:rgba(30,140,200,.14)} .t-Quiz{--tint:rgba(120,80,220,.14)}
 .ibtn{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 16px;border:2px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;text-decoration:none;cursor:pointer}
 .ibtn .em{font-size:24px}
+.ibtn.ico{padding:0; width:56px; justify-content:center}
+.ibtn.ico .em{font-size:28px}
+.ibtn.dk{border-color:transparent; background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,#ff6b6b,#ffb347,#ffe066,#6ee08a,#5fb4ff,#a08cff) border-box; font-weight:600; white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.tile.pop .em{animation:none}.tile:active{transform:none}}

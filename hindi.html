@@ -108,7 +108,8 @@ h1{font-size:20px; font-weight:500; margin:4px 0 14px}
 .mode.tile{height:auto; min-height:100px; font-size:inherit; border-width:3px; border-radius:18px}
 .mode.tile .em{font-size:34px} .mode.tile .tx{font-size:12px; white-space:nowrap}
 .mode.tile[aria-pressed="true"]{background:var(--accent-bg); color:var(--ink)}
-.nav{gap:10px; margin:0 0 10px; flex-wrap:wrap; align-items:center}
+.nav{gap:8px; margin:0 0 10px; flex-wrap:wrap; align-items:center}
+.nav .ibtn{padding:0 13px}
 .nav a.ibtn{color:var(--ink); font-weight:400}
 .nav a.ibtn:hover{text-decoration:none; border-color:var(--accent)}
 .btn{height:auto; min-height:60px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; font-size:13px; line-height:1.2}
@@ -137,8 +138,8 @@ main{padding-bottom:80px}
 window.onerror=function(m,u,l,c){var d=document.createElement("div");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff3f3;color:#a00;border:1px solid #a00;border-radius:8px;padding:8px;font:13px system-ui";d.textContent="Error: "+m+" (line "+l+") - please send me this message";document.body.appendChild(d);};
 </script>
 <main>
-  <nav class="nav"><a class="ibtn" href="index.html"><span class="em">🏠</span>Home</a><a class="ibtn" href="quiz.html?q=Hindi"><span class="em">🎯</span>Quiz game</a><span class="em" style="font-size:30px;margin-left:auto" aria-hidden="true">🦚</span></nav>
-  <h1>Hindi matras (मात्राएँ)</h1>
+  <nav class="nav"><a class="ibtn ico" href="index.html" aria-label="Home" title="Home"><span class="em">🏠</span></a><a class="ibtn ico" href="quiz.html?q=Hindi" aria-label="Quiz game" title="Quiz game"><span class="em">🎯</span></a><a class="ibtn dk" href="https://dearkids.github.io/"><span class="em">🌈</span>Dear Kids</a></nav>
+  <h1><span aria-hidden="true">🦚</span> Hindi matras (मात्राएँ)</h1>
   <div class="modes" role="group" aria-label="Learning step">
     <button class="mode tile" data-m="vowels" type="button"><span class="em">🐣</span><span class="sm">अ</span><span class="tx">Vowels</span></button>
     <button class="mode tile" data-m="cons" type="button"><span class="em">🧱</span><span class="sm">क</span><span class="tx">Consonants</span></button>
